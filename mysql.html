@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从 20 道 MySQL 原题的选项中反推出的 52 个有效题干，随机顺序的单选题练习，选择后立即反馈。">
+<meta name="color-scheme" content="light">
+<title>MySQL 单选练习 · 52 题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2300758f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='31' font-weight='700' fill='white'%3EMy%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f1e8;
+    --surface: #fffdf8;
+    --ink: #12353d;
+    --ink-2: #3c5960;
+    --muted: #6f8589;
+    --line: #dbe4df;
+    --accent: #00758f;
+    --accent-deep: #005367;
+    --accent-tint: #e3f3f5;
+    --warm: #f29111;
+    --warm-tint: #fff3dc;
+    --good: #167a54;
+    --good-tint: #edf8f1;
+    --bad: #c1483f;
+    --bad-tint: #fff1ed;
+    --shadow: 0 24px 70px rgba(18, 53, 61, .10), 0 2px 6px rgba(18, 53, 61, .04);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-width: 280px;
+    min-height: 100vh;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 7% -6%, rgba(0, 117, 143, .15), transparent 33rem),
+      radial-gradient(circle at 97% 100%, rgba(242, 145, 17, .13), transparent 34rem),
+      var(--bg);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .32;
+    background-image: radial-gradient(rgba(18, 53, 61, .24) .7px, transparent .7px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent 44%);
+    mask-image: linear-gradient(to bottom, #000, transparent 44%);
+  }
+  button { font-family: inherit; }
+  button, summary { -webkit-tap-highlight-color: transparent; }
+  code { font-family: var(--mono); }
+  ::selection { background: rgba(0, 117, 143, .18); }
+
+  .topbar {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px 32px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .brand-mark {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(145deg, #1694aa, #00576b);
+    box-shadow: 0 8px 20px rgba(0, 117, 143, .23), inset 0 1px 0 rgba(255, 255, 255, .28);
+  }
+  .brand-mark svg { width: 27px; height: 27px; display: block; }
+  .brand-copy { min-width: 0; }
+  .brand-title {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+  }
+  .brand-sub { margin: 3px 0 0; color: var(--muted); font-size: .76rem; line-height: 1.35; }
+  .top-right { display: flex; align-items: center; gap: 9px; flex: none; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid rgba(18, 53, 61, .09);
+    border-radius: 999px;
+    color: var(--ink-2);
+    background: rgba(255, 253, 248, .58);
+    font-size: .75rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .status-pill svg { width: 15px; height: 15px; flex: none; opacity: .8; }
+  .time-pill { min-width: 84px; justify-content: center; font-variant-numeric: tabular-nums; }
+
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px 44px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .progress-card {
+    position: relative;
+    overflow: hidden;
+    padding: 22px 22px 20px;
+    border-radius: 24px;
+    color: #f4fbf9;
+    background: linear-gradient(155deg, #0f3d46 0%, #0b2d35 100%);
+    box-shadow: 0 18px 44px rgba(10, 45, 53, .18);
+  }
+  .progress-card::before {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: -90px;
+    top: -95px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(92, 224, 204, .28), transparent 68%);
+    pointer-events: none;
+  }
+  .progress-card > * { position: relative; z-index: 1; }
+  .eyebrow {
+    margin: 0 0 10px;
+    color: rgba(236, 250, 248, .62);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+  }
+  .progress-main { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .answered-big { display: flex; align-items: baseline; gap: 5px; line-height: 1; }
+  .answered-big strong { font-size: 2.65rem; font-weight: 800; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+  .answered-big span { color: rgba(236, 250, 248, .62); font-size: .88rem; font-weight: 600; }
+  .accuracy { text-align: right; color: rgba(236, 250, 248, .68); font-size: .75rem; line-height: 1.35; }
+  .accuracy strong { display: block; margin-bottom: 2px; color: #fff; font-size: 1.12rem; font-weight: 750; }
+  .progress-track { height: 7px; margin: 17px 0 13px; border-radius: 999px; overflow: hidden; background: rgba(255, 255, 255, .13); }
+  .progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #5ee0c9, #f5c86d);
+    transition: width .4s cubic-bezier(.22, .8, .22, 1);
+  }
+  .micro-stats { display: flex; justify-content: space-between; gap: 12px; color: rgba(236, 250, 248, .72); font-size: .77rem; }
+  .micro-stats strong { color: #fff; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .progress-actions { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8px; margin-top: 18px; }
+  .reset-btn {
+    width: 100%;
+    padding: 9px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #f4fbf9;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 12px;
+    font-size: .79rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease;
+  }
+  .reset-btn:hover { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .24); }
+  .reset-btn:focus-visible { outline: 3px solid rgba(255, 255, 255, .55); outline-offset: 2px; }
+
+  .palette-card {
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(18, 53, 61, .08);
+    border-radius: 24px;
+    background: rgba(255, 253, 248, .82);
+    box-shadow: 0 12px 30px rgba(18, 53, 61, .05);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .panel-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 12px; font-size: .86rem; font-weight: 800; }
+  .panel-title small { color: var(--muted); font-size: .71rem; font-weight: 500; }
+  .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+  .palette-btn {
+    appearance: none;
+    height: 34px;
+    padding: 0;
+    border: 1px solid #dce5e0;
+    border-radius: 9px;
+    color: #536e75;
+    background: #fafaf5;
+    font-size: .77rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .palette-btn:hover { border-color: #8bbcc4; color: var(--accent-deep); transform: translateY(-1px); }
+  .palette-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .palette-btn.is-correct { border-color: var(--good); background: var(--good); color: #fff; }
+  .palette-btn.is-wrong { border-color: #e2a69e; background: var(--bad-tint); color: var(--bad); }
+  .palette-btn.is-current { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 12px; margin-top: 13px; color: var(--muted); font-size: .7rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 3px; display: inline-block; background: #dce5e0; }
+  .legend-dot.is-correct { background: var(--good); }
+  .legend-dot.is-wrong { background: #e2a69e; }
+  .legend-dot.is-current { background: var(--accent); }
+
+  .sidebar-note { margin: 0; padding: 0 4px; color: var(--muted); font-size: .73rem; line-height: 1.8; }
+  kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 1px solid #d7dfd9;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: rgba(255, 253, 248, .78);
+    color: var(--ink-2);
+    font-family: var(--sans);
+    font-size: .68rem;
+    font-weight: 650;
+  }
+
+  .quiz-panel { min-width: 0; }
+  .mobile-overview { display: none; }
+  .question-card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 3.4vw, 42px);
+    border: 1px solid rgba(18, 53, 61, .07);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 18px;
+  }
+  .question-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent) 0%, #2ca8b1 62%, var(--warm) 62%, #ffc25c 100%);
+  }
+  .question-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+  .question-position { display: flex; align-items: baseline; gap: 6px; line-height: 1; }
+  .question-position #questionNumber { font-size: 1.9rem; font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  .question-position .divider { color: #b7c4c1; font-size: 1rem; font-weight: 500; }
+  .question-position .total { color: var(--muted); font-size: .88rem; font-weight: 700; }
+  .question-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; line-height: 1.3; }
+  .tag-type { color: #935a0a; background: var(--warm-tint); }
+  .tag-topic { color: var(--accent-deep); background: var(--accent-tint); }
+  .tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .stem {
+    margin: 0 0 26px;
+    color: #10343b;
+    font-size: clamp(1.34rem, 2.1vw, 1.78rem);
+    font-weight: 700;
+    line-height: 1.62;
+    letter-spacing: -.012em;
+    text-wrap: pretty;
+  }
+  .stem code {
+    padding: .08em .36em;
+    border: 1px solid #d4e7e8;
+    border-radius: .4em;
+    color: #07566a;
+    background: #eef7f7;
+    font-size: .85em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .options-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; color: var(--ink-2); font-size: .78rem; font-weight: 700; }
+  .instant { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .71rem; font-weight: 550; }
+  .instant-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(22, 122, 84, .11); }
+  .options { display: grid; gap: 11px; margin-bottom: 18px; }
+  .option {
+    width: 100%;
+    min-height: 58px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    color: #17373f;
+    background: #fffefb;
+    border: 1.5px solid #dde6e1;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: border-color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .option:hover:not(:disabled) { border-color: #7bb7c1; background: #fafefe; box-shadow: 0 4px 16px rgba(0, 117, 143, .08); transform: translateY(-1px); }
+  .option:focus-visible { outline: 3px solid rgba(0, 117, 143, .3); outline-offset: 2px; }
+  .option:disabled { cursor: default; }
+  .option-letter {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #536c71;
+    background: #eff3ef;
+    font-size: .75rem;
+    font-weight: 800;
+    transition: background .18s ease, color .18s ease;
+  }
+  .option-text { flex: 1; min-width: 0; font-size: 1rem; font-weight: 650; line-height: 1.55; }
+  .option-text code {
+    padding: 2px 7px;
+    border: 1px solid #e2e9e3;
+    border-radius: 7px;
+    color: #123f4a;
+    background: #f5f7f3;
+    font-size: .9em;
+    line-height: 1.55;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .option-mark { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: .82rem; font-weight: 900; visibility: hidden; }
+  .option.is-correct { border-color: #55b78a; background: var(--good-tint); }
+  .option.is-correct .option-letter { color: #fff; background: var(--good); }
+  .option.is-correct .option-text { color: #0f5a3d; }
+  .option.is-correct .option-text code { border-color: #b9e0cb; color: #0e5c3e; background: #e2f3e9; }
+  .option.is-correct .option-mark { visibility: visible; color: var(--good); }
+  .option.is-wrong { border-color: #e09d94; background: var(--bad-tint); }
+  .option.is-wrong .option-letter { color: #fff; background: var(--bad); }
+  .option.is-wrong .option-text { color: #94352f; }
+  .option.is-wrong .option-text code { border-color: #efc2b9; color: #87302a; background: #fde4df; }
+  .option.is-wrong .option-mark { visibility: visible; color: var(--bad); }
+  .option.is-dim { opacity: .52; }
+
+  .feedback { display: flex; align-items: flex-start; gap: 13px; margin: 0 0 20px; padding: 15px 17px; border: 1px solid transparent; border-radius: 16px; }
+  .feedback[hidden] { display: none; }
+  .feedback.is-correct { border-color: #b9e0cb; background: var(--good-tint); }
+  .feedback.is-wrong { border-color: #f0c8c0; background: var(--bad-tint); }
+  .feedback-icon { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; color: #fff; font-size: 1rem; font-weight: 900; line-height: 1; }
+  .feedback.is-correct .feedback-icon { background: var(--good); }
+  .feedback.is-wrong .feedback-icon { background: var(--bad); }
+  .feedback-body { min-width: 0; flex: 1; }
+  .feedback-title { margin: 1px 0 4px; font-size: .97rem; font-weight: 800; letter-spacing: .01em; }
+  .feedback.is-correct .feedback-title { color: #0d5a3b; }
+  .feedback.is-wrong .feedback-title { color: #9b342d; }
+  .feedback-answer { margin: 0 0 5px; color: var(--ink); font-size: .88rem; font-weight: 750; line-height: 1.65; }
+  .feedback-answer code { padding: 1px 5px; border-radius: 5px; background: rgba(18, 53, 61, .065); font-size: .9em; }
+  .feedback-explain { margin: 0; color: #3d565c; font-size: .88rem; line-height: 1.78; }
+  .feedback-explain code { padding: 1px 4px; border-radius: 5px; color: #294e56; background: rgba(18, 53, 61, .06); font-size: .89em; }
+
+  .card-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: .91rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:focus-visible { outline: 3px solid rgba(0, 117, 143, .32); outline-offset: 2px; }
+  .btn-back { color: var(--ink-2); background: transparent; }
+  .btn-back:hover:not(:disabled) { color: var(--accent-deep); background: var(--accent-tint); }
+  .btn-back:disabled { opacity: .32; cursor: not-allowed; }
+  .btn-primary { color: #fff; background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 20px rgba(0, 117, 143, .2); }
+  .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); transform: translateY(-1px); }
+  .btn-soft { color: var(--accent-deep); background: var(--accent-tint); border-color: transparent; }
+  .btn-soft:hover { background: #d5edf0; }
+  .nav-hint { flex: 1; text-align: center; color: var(--muted); font-size: .75rem; }
+  .page-foot { margin: 16px 0 0; text-align: center; color: var(--muted); font-size: .72rem; line-height: 1.65; }
+
+  dialog.result-dialog {
+    width: min(92vw, 600px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 28px;
+    color: var(--ink);
+    background: transparent;
+    overflow: visible;
+  }
+  dialog.result-dialog::backdrop { background: rgba(7, 30, 36, .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .result-card {
+    position: relative;
+    max-height: 90vh;
+    overflow: auto;
+    padding: 34px 32px 28px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 28px 100px rgba(7, 30, 36, .28);
+  }
+  dialog.result-dialog[open] .result-card { animation: result-in .28s cubic-bezier(.2, .8, .2, 1); }
+  @keyframes result-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  .result-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #526b70;
+    background: #eef3ef;
+    font-size: 1.22rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+  }
+  .result-close:hover { background: #e2ece8; color: var(--ink); }
+  .result-close:focus-visible { outline: 3px solid rgba(0, 117, 143, .3); outline-offset: 2px; }
+  .result-eyebrow { margin: 0 0 8px; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .16em; }
+  .result-card h2 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; }
+  .result-message { margin: 0; color: var(--ink-2); font-size: .89rem; line-height: 1.75; }
+  .result-body { display: flex; align-items: center; gap: 24px; margin: 24px 0 18px; }
+  .score-ring {
+    --score: 0;
+    flex: none;
+    width: 152px;
+    height: 152px;
+    display: grid;
+    place-items: center;
+    position: relative;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) calc(var(--score) * 1%), #e8e5da 0);
+  }
+  .score-ring::before { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: var(--surface); }
+  .score-ring-inner { position: relative; display: flex; align-items: baseline; gap: 4px; }
+  .score-ring-inner strong { font-size: 2.65rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score-ring-inner span { color: var(--muted); font-size: .9rem; font-weight: 600; }
+  .result-grid { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .result-stat { padding: 10px 12px; border: 1px solid #edf0e9; border-radius: 12px; background: #f7f8f2; }
+  .result-stat span { display: block; margin-bottom: 2px; color: var(--muted); font-size: .7rem; font-weight: 600; }
+  .result-stat strong { display: block; font-size: 1.16rem; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .result-review { margin-top: 18px; }
+  .result-review[hidden] { display: none; }
+  .result-close, .review-chip, .text-btn { touch-action: manipulation; }
+  .review-title { margin: 0 0 9px; color: var(--ink-2); font-size: .78rem; font-weight: 700; }
+  .review-chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 118px; overflow: auto; padding: 2px; }
+  .review-chip { padding: 6px 10px; border: 1px solid #efc3bb; border-radius: 9px; color: #9b342d; background: var(--bad-tint); font-size: .75rem; font-weight: 650; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
+  .review-chip.is-unanswered { border-color: #d7e2dd; color: var(--ink-2); background: #f6f8f3; }
+  .review-chip:hover { border-color: currentColor; transform: translateY(-1px); }
+  .review-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .result-actions .btn { flex: 1 1 180px; }
+  .result-hint { margin: 12px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.65; }
+  body:has(dialog[open]) { overflow: hidden; }
+
+  @media (max-width: 1020px) {
+    .topbar, .layout { max-width: 900px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .sidebar { display: none; }
+    .mobile-overview { display: block; margin-bottom: 14px; padding: 14px 16px; border: 1px solid rgba(18, 53, 61, .08); border-radius: 20px; background: rgba(255, 253, 248, .9); box-shadow: 0 10px 30px rgba(18, 53, 61, .05); }
+    .mobile-row { display: flex; align-items: center; gap: 16px; }
+    .mobile-stat { display: flex; flex-direction: column; gap: 2px; }
+    .mobile-stat span { color: var(--muted); font-size: .68rem; font-weight: 650; letter-spacing: .03em; }
+    .mobile-stat strong { color: var(--ink); font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .mobile-stat small { color: var(--muted); font-size: .72rem; font-weight: 600; }
+    .mobile-actions { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    .text-btn { appearance: none; padding: 6px 7px; border: 0; border-radius: 8px; color: var(--accent-deep); background: transparent; font-size: .77rem; font-weight: 700; cursor: pointer; }
+    .text-btn:hover { background: var(--accent-tint); }
+    .text-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .mobile-progress { height: 5px; margin-top: 11px; border-radius: 999px; overflow: hidden; background: #e6ebe6; }
+    .mobile-progress .progress-fill { background: linear-gradient(90deg, var(--accent), #3db3b5); }
+    .mobile-palette { margin-top: 10px; padding-top: 9px; border-top: 1px solid #e5ebe5; }
+    .mobile-palette summary { display: flex; align-items: center; gap: 8px; list-style: none; color: var(--ink-2); font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .mobile-palette summary::-webkit-details-marker { display: none; }
+    .mobile-palette summary::after { content: "＋"; margin-left: 2px; color: var(--accent); font-size: 1rem; line-height: 1; }
+    .mobile-palette[open] summary::after { content: "－"; }
+    .palette-summary { margin-left: auto; color: var(--muted); font-size: .71rem; font-weight: 500; }
+    .mobile-palette .palette { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+    .mobile-palette .palette-btn { height: 34px; }
+    .mobile-palette .legend { margin-bottom: 1px; }
+  }
+  @media (max-width: 720px) {
+    .topbar { padding: 18px 18px 12px; }
+    .layout { padding: 0 18px 30px; }
+    .question-card { padding: 26px 22px 22px; border-radius: 24px; }
+    .top-right .status-pill:first-child { display: none; }
+  }
+  @media (max-width: 560px) {
+    .brand-mark { width: 43px; height: 43px; border-radius: 13px; }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-title { font-size: .98rem; }
+    .brand-sub { font-size: .69rem; }
+    .time-pill { min-width: 74px; padding: 7px 10px; }
+    .mobile-overview { padding: 12px 13px; }
+    .mobile-row { gap: 12px; }
+    .mobile-actions { gap: 0; }
+    .text-btn { font-size: .73rem; padding: 6px 5px; }
+    .mobile-palette .palette { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .question-card { padding: 23px 17px 18px; border-radius: 22px; }
+    .question-top { gap: 9px; margin-bottom: 16px; }
+    .question-position #questionNumber { font-size: 1.65rem; }
+    .tag { padding: 4px 8px; font-size: .68rem; }
+    .stem { margin-bottom: 21px; font-size: 1.23rem; line-height: 1.65; }
+    .stem code { white-space: normal; overflow-wrap: anywhere; }
+    .options { gap: 9px; margin-bottom: 15px; }
+    .options-head { margin-bottom: 9px; font-size: .74rem; }
+    .instant { font-size: .67rem; }
+    .option { min-height: 54px; gap: 10px; padding: 11px 11px; border-radius: 13px; }
+    .option-letter { width: 27px; height: 27px; font-size: .7rem; }
+    .option-text { font-size: .95rem; }
+    .option-mark { width: 18px; }
+    .feedback { gap: 10px; padding: 12px 12px; border-radius: 14px; margin-bottom: 16px; }
+    .feedback-icon { width: 26px; height: 26px; font-size: .9rem; }
+    .feedback-title { font-size: .91rem; }
+    .feedback-answer, .feedback-explain { font-size: .82rem; }
+    .card-nav { gap: 8px; padding-top: 16px; }
+    .btn { padding: 10px 14px; font-size: .85rem; }
+    .nav-hint { display: none; }
+    .page-foot { padding: 0 12px; font-size: .69rem; }
+    .result-card { padding: 29px 20px 22px; border-radius: 24px; }
+    .result-card h2 { font-size: 1.48rem; }
+    .result-body { gap: 16px; margin-top: 20px; }
+    .score-ring { width: 124px; height: 124px; }
+    .score-ring::before { inset: 9px; }
+    .score-ring-inner strong { font-size: 2.15rem; }
+    .score-ring-inner span { font-size: .8rem; }
+    .result-grid { gap: 7px; }
+    .result-stat { padding: 8px 9px; }
+    .result-stat span { font-size: .66rem; }
+    .result-stat strong { font-size: 1rem; }
+  }
+  @media (max-width: 390px) {
+    .topbar { padding: 15px 14px 10px; }
+    .layout { padding: 0 12px 25px; }
+    .brand { gap: 9px; }
+    .brand-sub { max-width: 180px; }
+    .question-card { padding: 21px 14px 16px; }
+    .question-tags { justify-content: flex-start; }
+    .mobile-palette .palette { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .result-body { flex-direction: column; align-items: stretch; gap: 16px; }
+    .score-ring { align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="12" cy="5.4" rx="7.2" ry="3.1"></ellipse>
+        <path d="M4.8 5.4v6.2c0 1.7 3.2 3.1 7.2 3.1s7.2-1.4 7.2-3.1V5.4"></path>
+        <path d="M4.8 11.6v6.2c0 1.7 3.2 3.1 7.2 3.1s7.2-1.4 7.2-3.1v-6.2"></path>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <h1 class="brand-title">MySQL 单选练习</h1>
+      <p class="brand-sub">20 道原题 · 52 个有效题干</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="status-pill">选项均取自原题</span>
+    <span class="status-pill time-pill" title="本轮用时">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5"></circle>
+        <path d="M12 7.1v5.1l3 1.8"></path>
+      </svg>
+      <span id="topTimer">00:00</span>
+    </span>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="答题概览">
+    <section class="progress-card" aria-label="练习进度">
+      <p class="eyebrow">Practice Progress</p>
+      <div class="progress-main">
+        <div class="answered-big"><strong data-stat="answered">0</strong><span>/ 52</span></div>
+        <div class="accuracy">正确率<strong data-stat="accuracy">—</strong></div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" data-progress></div></div>
+      <div class="micro-stats">
+        <span>正确 <strong data-stat="correct">0</strong></span>
+        <span>错误 <strong data-stat="wrong">0</strong></span>
+      </div>
+      <div class="progress-actions">
+        <button class="reset-btn" id="resetDesktop" type="button" title="清空本轮作答，并重新打乱题目与选项">↻ 重新开始</button>
+        <button class="reset-btn" id="resultDesktop" type="button" title="查看本轮已答题目的成绩">查看成绩</button>
+      </div>
+    </section>
+
+    <section class="palette-card" aria-label="题目导航">
+      <div class="panel-title"><span>题目导航</span><small>共 52 题</small></div>
+      <div class="palette" id="paletteDesktop"></div>
+      <div class="legend" aria-hidden="true">
+        <span><i class="legend-dot"></i>未答</span>
+        <span><i class="legend-dot is-correct"></i>答对</span>
+        <span><i class="legend-dot is-wrong"></i>答错</span>
+        <span><i class="legend-dot is-current"></i>当前</span>
+      </div>
+    </section>
+
+    <p class="sidebar-note">键盘操作：<kbd>←</kbd> <kbd>→</kbd> 翻题，<kbd>1</kbd>–<kbd>4</kbd> 选择选项。<br>每次打开或重新开始都会重新打乱题目顺序。</p>
+  </aside>
+
+  <section class="quiz-panel" aria-label="练习区">
+    <div class="mobile-overview">
+      <div class="mobile-row">
+        <div class="mobile-stat"><span>已答</span><strong><span data-stat="answered">0</span><small> / 52</small></strong></div>
+        <div class="mobile-stat"><span>正确率</span><strong data-stat="accuracy">—</strong></div>
+        <div class="mobile-actions">
+          <button class="text-btn" id="resetMobile" type="button">重新开始</button>
+          <button class="text-btn" id="resultMobile" type="button">查看成绩</button>
+        </div>
+      </div>
+      <div class="mobile-progress" aria-hidden="true"><div class="progress-fill" data-progress></div></div>
+      <details class="mobile-palette">
+        <summary><span>答题卡</span><span class="palette-summary" id="mobilePaletteSummary">已答 0 / 52</span></summary>
+        <div class="palette" id="paletteMobile"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="legend-dot"></i>未答</span>
+          <span><i class="legend-dot is-correct"></i>答对</span>
+          <span><i class="legend-dot is-wrong"></i>答错</span>
+          <span><i class="legend-dot is-current"></i>当前</span>
+        </div>
+      </details>
+    </div>
+
+    <article class="question-card" id="questionCard" aria-labelledby="stem">
+      <div class="question-top">
+        <div class="question-position" aria-label="当前题目位置">
+          <span id="questionNumber">01</span><span class="divider">/</span><span class="total">52</span>
+        </div>
+        <div class="question-tags">
+          <span class="tag tag-type"><span class="tag-dot"></span>单选题</span>
+          <span class="tag tag-topic" id="topicTag"></span>
+        </div>
+      </div>
+
+      <h2 class="stem" id="stem"></h2>
+      <div class="options-head">
+        <span>请选择一个答案</span>
+        <span class="instant"><span class="instant-dot"></span>选择后立即判定</span>
+      </div>
+      <div class="options" id="options" role="group" aria-labelledby="stem"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+      <div class="card-nav">
+        <button class="btn btn-back" id="prevBtn" type="button"><span aria-hidden="true">←</span> 上一题</button>
+        <span class="nav-hint">边练边记，不用提交</span>
+        <button class="btn btn-primary" id="nextBtn" type="button"><span id="nextLabel">下一题</span><span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+    <p class="page-foot">题干按原文档中 52 个有效选项反推；每题只有一个正确项，其余三项为干扰项。</p>
+  </section>
+</main>
+
+<dialog class="result-dialog" id="resultDialog" aria-labelledby="resultTitle" aria-describedby="resultMessage">
+  <div class="result-card">
+    <button class="result-close" id="resultClose" type="button" aria-label="关闭成绩单">×</button>
+    <p class="result-eyebrow">PRACTICE REPORT</p>
+    <h2 id="resultTitle">本轮练习结果</h2>
+    <p class="result-message" id="resultMessage"></p>
+
+    <div class="result-body">
+      <div class="score-ring" id="scoreRing" aria-label="得分">
+        <div class="score-ring-inner"><strong id="resultScore">0</strong><span>/ 52</span></div>
+      </div>
+      <div class="result-grid">
+        <div class="result-stat"><span>正确</span><strong id="resultCorrect">0</strong></div>
+        <div class="result-stat"><span>错误</span><strong id="resultWrong">0</strong></div>
+        <div class="result-stat"><span>未答</span><strong id="resultUnanswered">0</strong></div>
+        <div class="result-stat"><span>用时</span><strong id="resultTime">00:00</strong></div>
+      </div>
+    </div>
+
+    <div class="result-review" id="resultReview" hidden>
+      <p class="review-title">还需要巩固（点击题号回看）</p>
+      <div class="review-chips" id="reviewChips"></div>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-soft" id="resultContinue" type="button">继续看题</button>
+      <button class="btn btn-primary" id="resultRestart" type="button">再来一轮 · 重新打乱</button>
+    </div>
+    <p class="result-hint">每轮都会重新打乱题目顺序，选项顺序也会重新洗牌。</p>
+  </div>
+</dialog>
+
+<noscript>
+  <div style="max-width:680px;margin:24px auto;padding:20px;border-radius:16px;background:#fff3dc;color:#12353d;font-family:sans-serif;">
+    这份练习需要启用 JavaScript 才能随机出题和即时判定。
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  const BANK = [{"id":1,"source":1,"topic":"日期和时间类型","stem":"在 MySQL 中，若要使用一个数据类型同时保存日期和具体时刻（年、月、日、时、分、秒），应选择哪种类型？","correct":"DATETIME","distractors":["DATE","TIME","YEAR"],"explanation":"`DATETIME` 同时记录日期和时间，格式为 `YYYY-MM-DD HH:MM:SS`。`DATE` 缺少时分秒，`TIME` 缺少日期，`YEAR` 只记录年份。","plainText":false},{"id":2,"source":1,"topic":"日期和时间类型","stem":"在 MySQL 中，若字段只需要保存年月日，不需要保存时分秒，应选择哪种数据类型？","correct":"DATE","distractors":["DATETIME","TIME","YEAR"],"explanation":"`DATE` 只保存年月日，适合不需要时分秒的日期字段；`DATETIME` 还会保存时间部分。","plainText":false},{"id":3,"source":1,"topic":"日期和时间类型","stem":"在 MySQL 中，若字段需要保存时间值（时、分、秒），而不用于保存完整日期，应选择哪种数据类型？","correct":"TIME","distractors":["DATETIME","DATE","YEAR"],"explanation":"`TIME` 保存时、分、秒等时间值，不包含日期；需要同时保存日期和时刻时应选 `DATETIME`。","plainText":false},{"id":4,"source":1,"topic":"日期和时间类型","stem":"在 MySQL 中，若字段只需要保存年份，应选择哪种数据类型？","correct":"YEAR","distractors":["DATETIME","DATE","TIME"],"explanation":"`YEAR` 只保存年份；`DATE` 至少还包含月、日，`TIME` 则保存一天内的时间。","plainText":false},{"id":5,"source":2,"topic":"SQL 数据操作语句","stem":"在 MySQL 中，要修改数据表中已经存在的记录，应使用哪条 SQL 语句？","correct":"UPDATE","distractors":["INSERT","DELETE","SELECT"],"explanation":"`UPDATE` 用于修改已有记录；`INSERT` 添加记录，`DELETE` 删除记录，`SELECT` 查询记录。","plainText":false},{"id":6,"source":2,"topic":"SQL 数据操作语句","stem":"在 MySQL 中，要向数据表中添加新记录，应使用哪条 SQL 语句？","correct":"INSERT","distractors":["UPDATE","DELETE","SELECT"],"explanation":"`INSERT` 用于向表中添加新记录；修改、删除和查询分别是 `UPDATE`、`DELETE`、`SELECT` 的用途。","plainText":false},{"id":7,"source":2,"topic":"SQL 数据操作语句","stem":"在 MySQL 中，要删除数据表中满足指定条件的记录，应使用哪条 SQL 语句？","correct":"DELETE","distractors":["UPDATE","INSERT","SELECT"],"explanation":"`DELETE` 可以配合 `WHERE` 删除满足条件的记录；不写 `WHERE` 时会删除表中的全部记录。","plainText":false},{"id":8,"source":2,"topic":"SQL 数据操作语句","stem":"在 MySQL 中，要从数据表中查询并返回数据，应使用哪条 SQL 语句？","correct":"SELECT","distractors":["UPDATE","INSERT","DELETE"],"explanation":"`SELECT` 用于查询数据并返回结果集；其他三项分别用于修改、添加和删除记录。","plainText":false},{"id":9,"source":3,"topic":"查询子句的作用","stem":"在 MySQL 查询中，若要在分组之前筛选满足条件的行，应使用哪个子句？","correct":"WHERE","distractors":["GROUP BY","HAVING","ORDER BY"],"explanation":"`WHERE` 在分组前筛选行。分组后的分组级筛选应使用 `HAVING`。","plainText":false},{"id":10,"source":3,"topic":"查询子句的作用","stem":"在 MySQL 查询中，若要按照一个或多个字段对记录进行分组，以便进行聚合计算，应使用哪个子句？","correct":"GROUP BY","distractors":["WHERE","HAVING","ORDER BY"],"explanation":"`GROUP BY` 按一个或多个字段分组，常与聚合函数配合使用，以便进行聚合计算。","plainText":false},{"id":11,"source":3,"topic":"查询子句的作用","stem":"在 MySQL 查询中，若要根据分组后的聚合结果筛选分组，应使用哪个子句？","correct":"HAVING","distractors":["WHERE","GROUP BY","ORDER BY"],"explanation":"`HAVING` 针对分组后的聚合结果进行筛选；行级条件筛选应放在 `WHERE`。","plainText":false},{"id":12,"source":3,"topic":"查询子句的作用","stem":"在 MySQL 查询中，若要按照指定字段对查询结果排序，应使用哪个子句？","correct":"ORDER BY","distractors":["WHERE","GROUP BY","HAVING"],"explanation":"`ORDER BY` 对查询结果排序，并可配合 `ASC` 或 `DESC` 指定方向。","plainText":false},{"id":13,"source":4,"topic":"删除数据表中的全部数据或删除表","stem":"在 MySQL 中，若要删除某张表中的所有记录，但保留数据表本身及其结构，可以使用哪条语句？","correct":"DELETE FROM 表名","distractors":["DROP TABLE 表名","REMOVE TABLE 表名","DELETE DATABASE test"],"explanation":"`DELETE FROM 表名` 会删除表中的全部记录，但保留表本身及结构；`DROP TABLE` 则会连同表结构一起删除。","plainText":false},{"id":14,"source":4,"topic":"删除数据表中的全部数据或删除表","stem":"在 MySQL 中，若要删除一张数据表及其表结构，应使用哪条语句？","correct":"DROP TABLE 表名","distractors":["DELETE FROM 表名","TRUNCATE TABLE 表名","REMOVE TABLE 表名"],"explanation":"`DROP TABLE 表名` 会删除表结构和其中的数据；只删除记录、保留表结构应使用 `DELETE` 或 `TRUNCATE`。","plainText":false},{"id":15,"source":4,"topic":"删除数据表中的全部数据或删除表","stem":"在 MySQL 中，若要快速清空一张表中的全部记录，同时保留表结构，应使用哪条语句？","correct":"TRUNCATE TABLE 表名","distractors":["DROP TABLE 表名","REMOVE TABLE 表名","DELETE DATABASE test"],"explanation":"`TRUNCATE TABLE 表名` 用于快速清空全部记录并保留表结构，是比逐行 `DELETE` 更快的清空方式。","plainText":false},{"id":16,"source":5,"topic":"聚合函数","stem":"在 MySQL 中，若要计算某个数值列所有值的总和，应使用哪个聚合函数？","correct":"SUM()","distractors":["COUNT()","MAX()","AVG()"],"explanation":"`SUM()` 对数值列求和；`AVG()` 求平均值，`COUNT()` 统计数量，`MAX()` 求最大值。","plainText":false},{"id":17,"source":5,"topic":"聚合函数","stem":"在 MySQL 中，若要统计查询结果中的行数，或统计某列非 `NULL` 值的数量，应使用哪个聚合函数？","correct":"COUNT()","distractors":["SUM()","MAX()","AVG()"],"explanation":"`COUNT()` 可以统计行数或某列非 `NULL` 值的数量；`COUNT(*)` 统计所有行。","plainText":false},{"id":18,"source":5,"topic":"聚合函数","stem":"在 MySQL 中，若要取得某列中的最大值，应使用哪个聚合函数？","correct":"MAX()","distractors":["SUM()","COUNT()","AVG()"],"explanation":"`MAX()` 返回某列的最大值；`SUM()`、`COUNT()`、`AVG()` 的用途都与“最大值”不同。","plainText":false},{"id":19,"source":5,"topic":"聚合函数","stem":"在 MySQL 中，若要计算某个数值列的平均值，应使用哪个聚合函数？","correct":"AVG()","distractors":["SUM()","COUNT()","MAX()"],"explanation":"`AVG()` 计算数值列的平均值；计算时通常忽略 `NULL` 值。","plainText":false},{"id":20,"source":6,"topic":"修改记录中的字段值","stem":"在 MySQL 中，若要将 `students` 表中所有学生的 `score` 字段值增加 5，应使用哪条语句？","correct":"UPDATE students SET score=score+5","distractors":["UPDATE students ADD score=5","ALTER TABLE students SET score=score+5","MODIFY students SET score=score+5"],"explanation":"`UPDATE ... SET ...` 才会修改已有记录的值。这里的 `ADD`、`ALTER TABLE` 写法和 `MODIFY students SET ...` 都不是合法的更新写法。语句没有 `WHERE`，会作用到 `students` 表的所有行。","plainText":false},{"id":21,"source":7,"topic":"条件表达式","stem":"在 MySQL 中，若要使用 `%` 和 `_` 等模式匹配符对字符串进行模糊匹配，应使用哪个运算符？","correct":"LIKE","distractors":["IN","BETWEEN","EXISTS"],"explanation":"`LIKE` 配合 `%`（任意长度字符串）和 `_`（单个字符）进行模糊匹配。","plainText":false},{"id":22,"source":7,"topic":"条件表达式","stem":"在 MySQL 中，若要判断某个值是否属于给定的多个值或子查询返回的结果集合，应使用哪个运算符？","correct":"IN","distractors":["LIKE","BETWEEN","EXISTS"],"explanation":"`IN` 判断值是否属于给定列表或子查询返回的结果集合。","plainText":false},{"id":23,"source":7,"topic":"条件表达式","stem":"在 MySQL 中，若要判断某个值是否处于指定的上下界范围内（包含边界），应使用哪个运算符？","correct":"BETWEEN","distractors":["LIKE","IN","EXISTS"],"explanation":"`BETWEEN` 判断值是否在上下界之间，包含边界。","plainText":false},{"id":24,"source":7,"topic":"条件表达式","stem":"在 MySQL 中，若要判断子查询是否至少返回一行记录，应使用哪个运算符？","correct":"EXISTS","distractors":["LIKE","IN","BETWEEN"],"explanation":"`EXISTS` 只关心子查询是否返回至少一行；返回多少行、具体值是什么都不影响判断。","plainText":false},{"id":25,"source":8,"topic":"重命名数据表","stem":"在 MySQL 中，若要将数据表 `tb1` 重命名为 `tb2`，应使用哪条语句？","correct":"RENAME TABLE tb1 TO tb2","distractors":["MODIFY TABLE tb1 TO tb2","CHANGE TABLE tb1 tb2","UPDATE TABLE tb1 NAME tb2"],"explanation":"重命名表的标准语法是 `RENAME TABLE 旧表名 TO 新表名`，其余三种写法不是 MySQL 的合法重命名语法。","plainText":false},{"id":26,"source":9,"topic":"完整性约束","stem":"在 MySQL 中，若要将一个或多个字段定义为主键，以唯一标识表中的每一行，应使用哪种约束？","correct":"PRIMARY KEY","distractors":["UNIQUE","NOT NULL","CHECK"],"explanation":"`PRIMARY KEY` 用于定义主键，主键值唯一且不能为 `NULL`，可唯一标识表中的每一行。","plainText":false},{"id":27,"source":9,"topic":"完整性约束","stem":"在 MySQL 中，若要要求某个字段或字段组合的值具有唯一性，但不将其定义为主键，应使用哪种约束？","correct":"UNIQUE","distractors":["PRIMARY KEY","NOT NULL","CHECK"],"explanation":"`UNIQUE` 保证字段或字段组合的值唯一，但不会把它设为主键；主键约束使用 `PRIMARY KEY`。","plainText":false},{"id":28,"source":9,"topic":"完整性约束","stem":"在 MySQL 中，若要禁止某个字段存储 `NULL` 值，应使用哪种约束？","correct":"NOT NULL","distractors":["PRIMARY KEY","UNIQUE","CHECK"],"explanation":"`NOT NULL` 约束禁止字段存储 `NULL`；它与唯一性、取值范围无关。","plainText":false},{"id":29,"source":9,"topic":"完整性约束","stem":"在支持并实际执行 `CHECK` 约束的 MySQL 版本中，若要限制字段值必须满足指定逻辑条件，应使用哪种约束？","correct":"CHECK","distractors":["PRIMARY KEY","UNIQUE","NOT NULL"],"explanation":"`CHECK` 用于限制字段值必须满足的逻辑条件。MySQL 8.0.16 起会实际执行 `CHECK` 约束，较早版本会解析但不强制执行。","plainText":false},{"id":30,"source":10,"topic":"多表连接","stem":"在 MySQL 中，若只希望返回两个表中连接条件相匹配的记录，应使用哪种连接方式？","correct":"INNER JOIN","distractors":["LEFT JOIN","RIGHT JOIN","FULL JOIN"],"explanation":"`INNER JOIN` 只返回连接条件匹配的行；左连接、右连接和 MySQL 不支持的 `FULL JOIN` 都不符合题意。","plainText":false},{"id":31,"source":10,"topic":"多表连接","stem":"在 MySQL 中，若要返回左表的所有记录，并在右表存在匹配时补充右表字段值，应使用哪种连接方式？","correct":"LEFT JOIN","distractors":["INNER JOIN","RIGHT JOIN","FULL JOIN"],"explanation":"`LEFT JOIN` 保留左表所有记录，右表无匹配时对应列为 `NULL`。","plainText":false},{"id":32,"source":10,"topic":"多表连接","stem":"在 MySQL 中，若要返回右表的所有记录，并在左表存在匹配时补充左表字段值，应使用哪种连接方式？","correct":"RIGHT JOIN","distractors":["INNER JOIN","LEFT JOIN","FULL JOIN"],"explanation":"`RIGHT JOIN` 保留右表所有记录，左表无匹配时对应列为 `NULL`。","plainText":false},{"id":33,"source":11,"topic":"排序方向","stem":"在 MySQL 中，若要按照字段值从小到大、日期从早到晚或字母升序排列，应使用哪个排序关键字？","correct":"ASC","distractors":["DESC","UP","DOWN"],"explanation":"`ASC` 表示升序，是 `ORDER BY` 的默认方向；`DESC` 表示降序。","plainText":false},{"id":34,"source":11,"topic":"排序方向","stem":"在 MySQL 中，若要按照字段值从大到小、日期从晚到早或字母降序排列，应使用哪个排序关键字？","correct":"DESC","distractors":["ASC","UP","DOWN"],"explanation":"`DESC` 表示降序；`ASC` 表示升序，`UP`、`DOWN` 不是合法的排序方向关键字。","plainText":false},{"id":35,"source":12,"topic":"删除数据库","stem":"在 MySQL 中，若要删除名为 `test` 的数据库及其中的对象，应使用哪条语句？","correct":"DROP DATABASE test","distractors":["DELETE DATABASE test","REMOVE DATABASE test","ERASE DATABASE test"],"explanation":"`DROP DATABASE test` 会删除 `test` 数据库及其中的对象；MySQL 没有 `DELETE DATABASE`、`REMOVE DATABASE`、`ERASE DATABASE` 这些写法。","plainText":false},{"id":36,"source":13,"topic":"LIMIT 分页查询含义","stem":"在 MySQL 中，若要使用 `LIMIT` 的偏移量形式跳过结果集的前 10 条记录，并从后续记录开始取数，偏移量应设为多少？","correct":"跳过前 10 条记录","distractors":["只返回 10 条记录","返回第 10 条到第 15 条记录","从第 10 条记录开始返回 5 条"],"explanation":"要跳过前 10 条记录，偏移量用 10，对应选项“跳过前 10 条记录”。实际语句如 `LIMIT 10, n`，其中 `n` 是返回条数。","plainText":true},{"id":37,"source":13,"topic":"LIMIT 分页查询含义","stem":"在 MySQL 中，若要限制查询结果最多返回 10 条记录，`LIMIT` 后应指定多少？","correct":"只返回 10 条记录","distractors":["跳过前 10 条记录","返回第 10 条到第 15 条记录","从第 10 条记录开始返回 5 条"],"explanation":"最多返回 10 条记录对应 `LIMIT 10`，也就是选项“只返回 10 条记录”；它不是偏移量或区间描述。","plainText":true},{"id":38,"source":13,"topic":"LIMIT 分页查询含义","stem":"在 MySQL 中，若按通常从 1 开始计数的自然语言描述，要返回结果集中的第 10 至第 15 条记录（共 6 条），应如何设置 `LIMIT` 的偏移量和行数？","correct":"返回第 10 条到第 15 条记录","distractors":["跳过前 10 条记录","只返回 10 条记录","从第 10 条记录开始返回 5 条"],"explanation":"自然语言第 10 至第 15 条共 6 条；偏移量从 0 开始，应跳过前 9 条，因此写成 `LIMIT 9, 6`。对应选项“返回第 10 条到第 15 条记录”。","plainText":true},{"id":39,"source":13,"topic":"LIMIT 分页查询含义","stem":"在 MySQL 中，若要跳过前 9 条记录，从第 10 条记录开始连续返回 5 条记录，应使用怎样的 `LIMIT` 参数？","correct":"从第 10 条记录开始返回 5 条","distractors":["跳过前 10 条记录","只返回 10 条记录","返回第 10 条到第 15 条记录"],"explanation":"从第 10 条开始返回 5 条，需要跳过前 9 条：偏移量 9、行数 5，即 `LIMIT 9, 5`。","plainText":true},{"id":40,"source":14,"topic":"权限管理","stem":"在 MySQL 中，若要撤销已授予用户的数据库权限，应使用哪条权限管理语句？","correct":"REVOKE","distractors":["AUTHORIZE","GRANT","PERMIT"],"explanation":"`REVOKE` 用于撤销已经授予的权限；授予权限应使用 `GRANT`。","plainText":false},{"id":41,"source":14,"topic":"权限管理","stem":"在 MySQL 中，若要向用户授予数据库或数据库对象的权限，应使用哪条语句？","correct":"GRANT","distractors":["REVOKE","AUTHORIZE","PERMIT"],"explanation":"`GRANT` 用于授予权限；`REVOKE` 用于撤销权限，其余选项不是 MySQL 的权限管理语句。","plainText":false},{"id":42,"source":15,"topic":"通配符与模式匹配","stem":"在 MySQL 的 `LIKE` 模式匹配中，哪个通配符表示恰好匹配任意一个字符？","correct":"_","distractors":["%","*","?"],"explanation":"`_` 在 `LIKE` 模式中恰好匹配任意一个字符；`%` 匹配任意长度的字符串。","plainText":false},{"id":43,"source":15,"topic":"通配符与模式匹配","stem":"在 MySQL 的 `LIKE` 模式匹配中，哪个通配符表示匹配任意长度（包括零个字符）的字符串？","correct":"%","distractors":["_","*","?"],"explanation":"`%` 在 `LIKE` 中匹配任意长度（包括零个字符）的字符串；`_` 只匹配单个字符。","plainText":false},{"id":44,"source":15,"topic":"通配符与模式匹配","stem":"在 MySQL 中，若要在 `SELECT` 列表中表示查询表的所有列，应使用哪个符号？","correct":"*","distractors":["_","%","?"],"explanation":"在 `SELECT` 后写 `*` 表示返回表中的所有列。注意 `*` 不是 `LIKE` 的通配符。","plainText":false},{"id":45,"source":15,"topic":"通配符与模式匹配","stem":"在使用支持问号占位符的 MySQL 客户端接口或预处理语句时，哪个符号常用作参数占位符？","correct":"?","distractors":["_","%","*"],"explanation":"在使用 `?` 占位符的 MySQL 客户端接口或预处理语句中，`?` 常用作参数占位符。这个用法有场景限制：`?` 不是 `LIKE` 的通配符。","plainText":false},{"id":46,"source":16,"topic":"删除视图","stem":"在 MySQL 中，若要删除名为 `v_stu` 的视图，应使用哪条语句？","correct":"DROP VIEW v_stu","distractors":["DELETE VIEW v_stu","REMOVE VIEW v_stu","ERASE VIEW v_stu"],"explanation":"删除视图使用 `DROP VIEW v_stu`；MySQL 没有 `DELETE VIEW`、`REMOVE VIEW` 或 `ERASE VIEW` 语法。","plainText":false},{"id":47,"source":17,"topic":"外键","stem":"在 MySQL 中，若要建立表与表之间的引用关系，并约束某字段的值引用另一张表中的候选键或主键，应使用哪种键约束？","correct":"FOREIGN KEY","distractors":["EXTERNAL KEY","REFERENCE KEY","LINK KEY"],"explanation":"定义外键使用 `FOREIGN KEY ... REFERENCES ...`，用于建立并约束两张表之间的引用关系。","plainText":false},{"id":48,"source":18,"topic":"调用存储过程","stem":"在 MySQL 中，若要调用名为 `p_count` 的存储过程，应使用哪条语句？","correct":"CALL p_count()","distractors":["EXEC p_count()","RUN p_count()","PERFORM p_count()"],"explanation":"调用存储过程使用 `CALL 过程名()`；`EXEC`、`RUN`、`PERFORM` 都不是 MySQL 调用存储过程的标准语句。","plainText":false},{"id":49,"source":19,"topic":"合并或关联查询结果","stem":"在 MySQL 中，若要使用一种特殊的表类型，将结构相同的多个 MyISAM 表作为一个逻辑表来访问，该表类型（存储引擎）是什么？","correct":"MERGE","distractors":["JOIN","UNION","COMBINE"],"explanation":"`MERGE` 是 MySQL 的一种存储引擎（也写作 `MRG_MyISAM`），可把多个结构相同的 MyISAM 表作为一个逻辑表访问。它与 `UNION` 这类集合运算符不同。","plainText":false},{"id":50,"source":19,"topic":"合并或关联查询结果","stem":"在 MySQL 中，若要根据表之间的关联条件，将多个表中的相关列组合到同一个查询结果中，应使用哪种操作？","correct":"JOIN","distractors":["MERGE","UNION","COMBINE"],"explanation":"`JOIN` 根据表之间的关联条件，把多个表中的相关列组合到同一行结果中。","plainText":false},{"id":51,"source":19,"topic":"合并或关联查询结果","stem":"在 MySQL 中，若要将多个 `SELECT` 查询的结果纵向合并为一个结果集，应使用哪个集合运算符？","correct":"UNION","distractors":["MERGE","JOIN","COMBINE"],"explanation":"`UNION` 把多个 `SELECT` 的结果按行纵向合并；各查询的列数应相同，对应列数据类型需兼容。","plainText":false},{"id":52,"source":20,"topic":"删除索引","stem":"在 MySQL 中，若要删除数据表 `tb` 上名为 `idx_name` 的索引，应使用哪条语句？","correct":"DROP INDEX idx_name ON tb","distractors":["DROP INDEX tb ON idx_name","DELETE INDEX idx_name ON tb","REMOVE INDEX idx_name FROM tb"],"explanation":"删除索引的标准写法是 `DROP INDEX idx_name ON tb`：先写索引名，再写 `ON` 和表名。把表名与索引名对调、使用 `DELETE INDEX` 或 `REMOVE INDEX` 都不正确。","plainText":false}];
+  const TOTAL = BANK.length;
+  const byId = new Map(BANK.map(function (q) { return [q.id, q]; }));
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const $ = function (selector, root) { return (root || document).querySelector(selector); };
+  const $$ = function (selector, root) { return Array.from((root || document).querySelectorAll(selector)); };
+
+  const els = {
+    questionNumber: $('#questionNumber'),
+    topicTag: $('#topicTag'),
+    stem: $('#stem'),
+    options: $('#options'),
+    feedback: $('#feedback'),
+    prevBtn: $('#prevBtn'),
+    nextBtn: $('#nextBtn'),
+    nextLabel: $('#nextLabel'),
+    questionCard: $('#questionCard'),
+    topTimer: $('#topTimer'),
+    mobilePaletteSummary: $('#mobilePaletteSummary'),
+    resultDialog: $('#resultDialog'),
+    resultTitle: $('#resultTitle'),
+    resultMessage: $('#resultMessage'),
+    resultScore: $('#resultScore'),
+    resultCorrect: $('#resultCorrect'),
+    resultWrong: $('#resultWrong'),
+    resultUnanswered: $('#resultUnanswered'),
+    resultTime: $('#resultTime'),
+    scoreRing: $('#scoreRing'),
+    resultReview: $('#resultReview'),
+    reviewChips: $('#reviewChips')
+  };
+
+  const state = {
+    order: [],
+    index: 0,
+    records: Object.create(null),
+    optionOrders: Object.create(null),
+    startedAt: Date.now()
+  };
+
+  function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function currentQuestion() {
+    return byId.get(state.order[state.index]);
+  }
+
+  function formatDuration(totalSeconds) {
+    const seconds = Math.max(0, Math.floor(totalSeconds));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    if (hours > 0) {
+      return hours + ':' + String(minutes).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+    }
+    return String(minutes).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+  }
+
+  function updateTimer() {
+    els.topTimer.textContent = formatDuration((Date.now() - state.startedAt) / 1000);
+  }
+
+  // Turn backtick-delimited fragments into <code> nodes without using innerHTML.
+  function appendRichText(parent, text) {
+    const parts = String(text).split('`');
+    parts.forEach(function (part, index) {
+      if (!part) return;
+      if (index % 2 === 1) {
+        const code = document.createElement('code');
+        code.textContent = part;
+        parent.append(code);
+      } else {
+        parent.append(document.createTextNode(part));
+      }
+    });
+  }
+
+  function optionLetter(index) {
+    return String.fromCharCode(65 + index);
+  }
+
+  function renderOptions(q, rec) {
+    const texts = state.optionOrders[q.id];
+    const fragment = document.createDocumentFragment();
+
+    texts.forEach(function (text, index) {
+      const isCorrect = text === q.correct;
+      const isPicked = rec && rec.picked === text;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'option';
+      button.setAttribute('aria-label', optionLetter(index) + '. ' + text);
+
+      const letter = document.createElement('span');
+      letter.className = 'option-letter';
+      letter.setAttribute('aria-hidden', 'true');
+      letter.textContent = optionLetter(index);
+
+      const content = document.createElement('span');
+      content.className = 'option-text';
+      if (q.plainText) {
+        content.textContent = text;
+      } else {
+        const code = document.createElement('code');
+        code.textContent = text;
+        content.append(code);
+      }
+
+      const mark = document.createElement('span');
+      mark.className = 'option-mark';
+      mark.setAttribute('aria-hidden', 'true');
+
+      if (rec) {
+        button.disabled = true;
+        if (isCorrect) {
+          button.classList.add('is-correct');
+          mark.textContent = '✓';
+          button.setAttribute('aria-label', optionLetter(index) + '. ' + text + '，正确答案');
+        } else if (isPicked) {
+          button.classList.add('is-wrong');
+          mark.textContent = '×';
+          button.setAttribute('aria-label', optionLetter(index) + '. ' + text + '，你的选择，回答错误');
+        } else {
+          button.classList.add('is-dim');
+        }
+      } else {
+        button.addEventListener('click', function () { chooseOption(text); });
+      }
+
+      button.append(letter, content, mark);
+      fragment.append(button);
+    });
+
+    els.options.replaceChildren(fragment);
+  }
+
+  function renderFeedback(q, rec) {
+    if (!rec) {
+      els.feedback.hidden = true;
+      els.feedback.className = 'feedback';
+      els.feedback.replaceChildren();
+      return;
+    }
+
+    els.feedback.hidden = false;
+    els.feedback.className = 'feedback ' + (rec.isCorrect ? 'is-correct' : 'is-wrong');
+
+    const icon = document.createElement('div');
+    icon.className = 'feedback-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = rec.isCorrect ? '✓' : '×';
+
+    const body = document.createElement('div');
+    body.className = 'feedback-body';
+
+    const title = document.createElement('p');
+    title.className = 'feedback-title';
+    title.textContent = rec.isCorrect ? '回答正确' : '回答错误，看看解析';
+
+    const correctIndex = state.optionOrders[q.id].indexOf(q.correct);
+    const answer = document.createElement('p');
+    answer.className = 'feedback-answer';
+    answer.append(document.createTextNode('正确答案：'));
+    const answerValue = document.createElement('span');
+    answerValue.textContent = optionLetter(correctIndex) + '. ';
+    answer.append(answerValue);
+    if (q.plainText) {
+      answer.append(document.createTextNode(q.correct));
+    } else {
+      const code = document.createElement('code');
+      code.textContent = q.correct;
+      answer.append(code);
+    }
+
+    const explain = document.createElement('p');
+    explain.className = 'feedback-explain';
+    explain.append(document.createTextNode('解析：'));
+    appendRichText(explain, q.explanation);
+
+    body.append(title, answer, explain);
+    els.feedback.replaceChildren(icon, body);
+  }
+
+  function renderStats() {
+    const records = Object.values(state.records);
+    const answered = records.length;
+    const correct = records.filter(function (r) { return r.isCorrect; }).length;
+    const wrong = answered - correct;
+    const accuracy = answered ? Math.round((correct / answered) * 100) + '%' : '—';
+
+    $$('[data-stat="answered"]').forEach(function (el) { el.textContent = String(answered); });
+    $$('[data-stat="accuracy"]').forEach(function (el) { el.textContent = accuracy; });
+    $$('[data-stat="correct"]').forEach(function (el) { el.textContent = String(correct); });
+    $$('[data-stat="wrong"]').forEach(function (el) { el.textContent = String(wrong); });
+    $$('[data-progress]').forEach(function (el) { el.style.width = (answered / TOTAL * 100) + '%'; });
+    els.mobilePaletteSummary.textContent = '已答 ' + answered + ' / ' + TOTAL;
+  }
+
+  function renderPalettes() {
+    $$('.palette').forEach(function (container) {
+      const fragment = document.createDocumentFragment();
+      state.order.forEach(function (id, index) {
+        const rec = state.records[id];
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'palette-btn';
+        button.dataset.jump = String(index);
+        button.textContent = String(index + 1);
+        if (rec) button.classList.add(rec.isCorrect ? 'is-correct' : 'is-wrong');
+        if (index === state.index) button.classList.add('is-current');
+        const status = !rec ? '未作答' : (rec.isCorrect ? '已答对' : '已答错');
+        button.setAttribute('aria-label', '第 ' + (index + 1) + ' 题，' + status + (index === state.index ? '，当前' : ''));
+        if (index === state.index) button.setAttribute('aria-current', 'true');
+        fragment.append(button);
+      });
+      container.replaceChildren(fragment);
+    });
+  }
+
+  function renderQuestion(options) {
+    const settings = options || {};
+    const q = currentQuestion();
+    const rec = state.records[q.id];
+    const texts = state.optionOrders[q.id];
+
+    els.questionNumber.textContent = String(state.index + 1).padStart(2, '0');
+    els.topicTag.textContent = '原第 ' + q.source + ' 题 · ' + q.topic;
+    els.stem.replaceChildren();
+    appendRichText(els.stem, q.stem);
+    els.questionCard.dataset.questionId = String(q.id);
+
+    renderOptions(q, rec);
+    renderFeedback(q, rec);
+    renderStats();
+    renderPalettes();
+
+    els.prevBtn.disabled = state.index === 0;
+    els.nextLabel.textContent = state.index === TOTAL - 1 ? '查看成绩' : '下一题';
+    els.nextBtn.setAttribute('aria-label', state.index === TOTAL - 1 ? '查看本轮成绩' : '下一题');
+
+    if (settings.animate && !REDUCED.matches && typeof els.questionCard.animate === 'function') {
+      els.questionCard.animate(
+        [
+          { opacity: .55, transform: 'translateY(7px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ],
+        { duration: 210, easing: 'cubic-bezier(.2, .8, .2, 1)' }
+      );
+    }
+  }
+
+  function chooseOption(text) {
+    const q = currentQuestion();
+    if (state.records[q.id]) return;
+    state.records[q.id] = { picked: text, isCorrect: text === q.correct };
+    renderQuestion();
+
+    window.requestAnimationFrame(function () {
+      els.feedback.scrollIntoView({
+        behavior: REDUCED.matches ? 'auto' : 'smooth',
+        block: 'nearest'
+      });
+    });
+  }
+
+  function scrollToCard() {
+    window.requestAnimationFrame(function () {
+      els.questionCard.scrollIntoView({
+        behavior: REDUCED.matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+  }
+
+  function goTo(index, settings) {
+    if (index < 0 || index >= TOTAL) return;
+    const options = settings || {};
+    state.index = index;
+    renderQuestion({ animate: options.animate !== false });
+    if (options.scroll !== false) scrollToCard();
+  }
+
+  function startSession() {
+    state.order = shuffle(BANK.map(function (q) { return q.id; }));
+    state.index = 0;
+    state.records = Object.create(null);
+    state.optionOrders = Object.create(null);
+    BANK.forEach(function (q) {
+      state.optionOrders[q.id] = shuffle([q.correct].concat(q.distractors));
+    });
+    state.startedAt = Date.now();
+    updateTimer();
+    renderQuestion();
+  }
+
+  function requestRestart() {
+    const hasAnswers = Object.keys(state.records).length > 0;
+    if (hasAnswers && !window.confirm('重新开始会清空本轮作答，并重新打乱题目顺序。确定吗？')) {
+      return;
+    }
+    if (els.resultDialog.open) els.resultDialog.close();
+    startSession();
+    window.scrollTo({ top: 0, behavior: REDUCED.matches ? 'auto' : 'smooth' });
+  }
+
+  function summary() {
+    const records = Object.values(state.records);
+    const correct = records.filter(function (r) { return r.isCorrect; }).length;
+    const answered = records.length;
+    return {
+      answered: answered,
+      correct: correct,
+      wrong: answered - correct,
+      unanswered: TOTAL - answered,
+      elapsed: (Date.now() - state.startedAt) / 1000
+    };
+  }
+
+  function openResults() {
+    const s = summary();
+    const percent = Math.round((s.correct / TOTAL) * 100);
+
+    els.resultScore.textContent = String(s.correct);
+    els.resultCorrect.textContent = String(s.correct);
+    els.resultWrong.textContent = String(s.wrong);
+    els.resultUnanswered.textContent = String(s.unanswered);
+    els.resultTime.textContent = formatDuration(s.elapsed);
+    els.scoreRing.style.setProperty('--score', String((s.correct / TOTAL) * 100));
+
+    if (s.unanswered > 0) {
+      els.resultMessage.textContent = '已完成 ' + s.answered + ' / ' + TOTAL + ' 题，还有 ' + s.unanswered + ' 题未作答。可以点击下方题号回看，或开始新一轮。';
+    } else if (s.correct === TOTAL) {
+      els.resultMessage.textContent = '全卷正确率 100%。所有题目都答对了，基础非常扎实！';
+    } else if (percent >= 90) {
+      els.resultMessage.textContent = '全卷正确率 ' + percent + '%。掌握得很扎实，继续保持。';
+    } else if (percent >= 75) {
+      els.resultMessage.textContent = '全卷正确率 ' + percent + '%。大部分知识点已经掌握，再过一遍错题会更稳。';
+    } else if (percent >= 60) {
+      els.resultMessage.textContent = '全卷正确率 ' + percent + '%。基础已经具备，重点回顾错题的解析。';
+    } else {
+      els.resultMessage.textContent = '全卷正确率 ' + percent + '%。建议结合解析再练一轮，把易错点逐个击破。';
+    }
+
+    els.reviewChips.replaceChildren();
+    const review = [];
+    state.order.forEach(function (id, index) {
+      const rec = state.records[id];
+      if (!rec || !rec.isCorrect) review.push({ index: index, unanswered: !rec });
+    });
+    els.resultReview.hidden = review.length === 0;
+    review.forEach(function (item) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'review-chip' + (item.unanswered ? ' is-unanswered' : '');
+      chip.textContent = '第 ' + (item.index + 1) + ' 题';
+      chip.setAttribute('aria-label', '回看第 ' + (item.index + 1) + ' 题，' + (item.unanswered ? '未作答' : '答错'));
+      chip.addEventListener('click', function () {
+        els.resultDialog.close();
+        goTo(item.index, { animate: true, scroll: true });
+      });
+      els.reviewChips.append(chip);
+    });
+
+    if (typeof els.resultDialog.showModal === 'function') {
+      els.resultDialog.showModal();
+    } else {
+      els.resultDialog.setAttribute('open', '');
+    }
+  }
+
+  function bindEvents() {
+    els.prevBtn.addEventListener('click', function () {
+      if (state.index > 0) goTo(state.index - 1, { animate: true, scroll: true });
+    });
+
+    els.nextBtn.addEventListener('click', function () {
+      if (state.index === TOTAL - 1) {
+        openResults();
+      } else {
+        goTo(state.index + 1, { animate: true, scroll: true });
+      }
+    });
+
+    $$('.palette').forEach(function (container) {
+      container.addEventListener('click', function (event) {
+        const button = event.target.closest('button[data-jump]');
+        if (!button) return;
+        const details = button.closest('details');
+        if (details) details.removeAttribute('open');
+        goTo(Number(button.dataset.jump), { animate: true, scroll: true });
+      });
+    });
+
+    $('#resetDesktop').addEventListener('click', requestRestart);
+    $('#resultDesktop').addEventListener('click', openResults);
+    $('#resetMobile').addEventListener('click', requestRestart);
+    $('#resultMobile').addEventListener('click', openResults);
+    $('#resultClose').addEventListener('click', function () { els.resultDialog.close(); });
+    $('#resultContinue').addEventListener('click', function () { els.resultDialog.close(); });
+    $('#resultRestart').addEventListener('click', function () {
+      els.resultDialog.close();
+      startSession();
+      window.scrollTo({ top: 0, behavior: REDUCED.matches ? 'auto' : 'smooth' });
+    });
+    els.resultDialog.addEventListener('click', function (event) {
+      if (event.target === els.resultDialog) els.resultDialog.close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (els.resultDialog.open) return;
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      const tag = event.target instanceof Element ? event.target.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        if (state.index > 0) goTo(state.index - 1, { animate: true, scroll: true });
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        if (state.index === TOTAL - 1) openResults();
+        else goTo(state.index + 1, { animate: true, scroll: true });
+      } else if (/^[1-4]$/.test(event.key)) {
+        event.preventDefault();
+        const q = currentQuestion();
+        if (state.records[q.id]) return;
+        const text = state.optionOrders[q.id][Number(event.key) - 1];
+        if (text) chooseOption(text);
+      }
+    });
+  }
+
+  bindEvents();
+  startSession();
+  updateTimer();
+  setInterval(updateTimer, 1000);
+})();
+</script>
+</body>
+</html>
