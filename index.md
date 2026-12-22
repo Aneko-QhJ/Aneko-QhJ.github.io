@@ -45,6 +45,5 @@ title: "奇幻菌的奇想手记"
 </section>
 
 <aside class="home-notes" aria-label="网站信息">
-  {% include repository-stats.html %}
   <div class="home-smallprint"><span>始于 <time datetime="2022-11-12">2022.11.12</time></span><span class="local-clock" data-clock-wrapper hidden>你的本地时间 <time id="currentTime"></time></span></div>
 </aside>
