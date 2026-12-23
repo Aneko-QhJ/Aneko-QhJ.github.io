@@ -1,771 +1,768 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
-  <meta name="description" content="信息经济学 36 道单选题练习：随机出题、即时反馈、错题回顾。">
-  <title>信息经济学 · 单选题练习</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>信息经济学 · 单选题乱序练习</title>
   <style>
     :root {
-      --ink: #17352f;
-      --muted: #566f68;
-      --accent: #116b5c;
-      --accent-deep: #0b4f45;
-      --surface: #fffdf8;
-      --surface-soft: #f4f8f4;
-      --line: #d9e5de;
-      --success: #176c49;
-      --success-bg: #eff9f2;
-      --success-line: #9dceb1;
-      --danger: #b04735;
-      --danger-bg: #fff2ed;
-      --danger-line: #eab5a9;
-      --gold: #bb8840;
-      --shadow: 0 24px 70px rgba(24, 64, 54, 0.10), 0 4px 16px rgba(24, 64, 54, 0.04);
-      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-hover: #94a3b8;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --correct: #15803d;
+      --correct-bg: #f0fdf4;
+      --correct-border: #4ade80;
+      --wrong: #b91c1c;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #f87171;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
     }
 
-    * { box-sizing: border-box; }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-subtle: #19243d;
+      --border: #263452;
+      --border-hover: #475569;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.14);
+      --primary-border: rgba(96, 165, 250, 0.4);
+      --correct: #4ade80;
+      --correct-bg: rgba(34, 197, 94, 0.14);
+      --correct-border: rgba(74, 222, 128, 0.55);
+      --wrong: #f87171;
+      --wrong-bg: rgba(239, 68, 68, 0.14);
+      --wrong-border: rgba(248, 113, 113, 0.55);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.65;
-      background:
-        radial-gradient(900px 520px at 98% -10%, rgba(215, 174, 105, 0.24), transparent 68%),
-        radial-gradient(760px 520px at -10% 28%, rgba(68, 147, 128, 0.15), transparent 70%),
-        #eef3ef;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+      padding-bottom: 48px;
     }
 
-    ::selection { background: #cde8dd; }
+    /* 顶部栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
 
-    button { font: inherit; }
-    button, summary { -webkit-tap-highlight-color: transparent; }
-    [hidden] { display: none !important; }
-
-    .page {
-      width: min(100%, 960px);
+    .topbar-inner {
+      max-width: 1140px;
       margin: 0 auto;
-      padding: clamp(24px, 5vw, 52px) clamp(16px, 4vw, 32px) 34px;
-    }
-
-    .hero {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 28px;
-    }
-
-    .hero-copy { max-width: 640px; }
-
-    .eyebrow {
+      padding: 12px 16px;
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin: 0 0 11px;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .eyebrow-dot {
-      width: 8px;
-      height: 8px;
-      flex: none;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(187, 136, 64, 0.14);
-    }
-
-    h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(2.4rem, 5.2vw, 3.7rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.035em;
-    }
-
-    .intro {
-      max-width: 610px;
-      margin: 15px 0 0;
-      color: var(--muted);
-      font-size: clamp(0.93rem, 1.5vw, 1rem);
-      line-height: 1.85;
-      text-wrap: pretty;
-    }
-
-    .score-card {
-      flex: 0 0 190px;
-      padding: 17px 18px 16px;
-      color: #f4faf6;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 22px;
-      background:
-        radial-gradient(150px 90px at 100% 0, rgba(216, 175, 99, 0.26), transparent 75%),
-        linear-gradient(145deg, #14453b, #0b5a4e);
-      box-shadow: 0 18px 38px rgba(18, 70, 59, 0.2);
-    }
-
-    .score-label {
-      display: block;
-      color: #b9d2ca;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .score-number {
+    .brand {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: 2px;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
-    .score-number strong {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.55rem;
-      line-height: 1.1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .score-number span {
-      color: #bcd3cb;
-      font-size: 0.83rem;
-    }
-
-    .restart-btn {
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      width: 100%;
-      min-height: 34px;
-      margin-top: 11px;
-      padding: 6px 10px;
-      color: #e6f3ee;
-      font-size: 0.78rem;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      flex-shrink: 0;
     }
 
-    .restart-btn:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.38); }
-
-    .restart-btn:focus-visible,
-    .primary-btn:focus-visible,
-    details summary:focus-visible {
-      outline: 3px solid rgba(20, 112, 96, 0.36);
-      outline-offset: 3px;
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .progress-panel { margin: 0 4px 14px; }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
 
-    .progress-copy {
+    .topbar-actions {
       display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 7px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .progress-track {
-      height: 8px;
+      height: 3px;
+      width: 100%;
+      background: var(--border);
       overflow: hidden;
-      border-radius: 999px;
-      background: #d9e5df;
-      box-shadow: inset 0 1px 2px rgba(22, 61, 51, 0.08);
     }
 
     .progress-fill {
-      display: block;
-      width: 0;
       height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #2b927e, #c39750);
-      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.28s ease;
     }
 
-    .card {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(22px, 4.5vw, 42px);
-      border: 1px solid rgba(24, 65, 55, 0.11);
-      border-radius: 26px;
+    /* 按钮样式 */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
       background: var(--surface);
-      box-shadow: var(--shadow);
-      scroll-margin-top: 18px;
-    }
-
-    .quiz-card::before {
-      content: "";
-      position: absolute;
-      inset: 0 0 auto;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent), #a6c9bd 50%, #cc9a50);
-    }
-
-    .card-topline {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px 16px;
-      margin-top: 4px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 11px;
-      color: #2e675b;
-      font-size: 0.77rem;
-      font-weight: 700;
-      letter-spacing: 0.025em;
-      border: 1px solid #d5e6dd;
-      border-radius: 999px;
-      background: #edf5f1;
-    }
-
-    .counter {
-      color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.86rem;
-      letter-spacing: 0.03em;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .question-text {
-      margin: 23px 0 24px;
-      font-family: var(--serif);
-      font-size: clamp(1.3rem, 2.7vw, 1.72rem);
-      font-weight: 700;
-      line-height: 1.65;
-      letter-spacing: 0.003em;
-      outline: none;
-      text-wrap: pretty;
-    }
-
-    .options { display: grid; gap: 12px; }
-
-    .option {
-      appearance: none;
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr) 22px;
-      align-items: start;
-      gap: 13px;
-      width: 100%;
-      padding: 14px 17px;
-      color: var(--ink);
-      font-size: 0.98rem;
+      color: var(--text);
+      font-size: 13px;
       font-weight: 500;
-      line-height: 1.7;
-      text-align: left;
-      border: 1.5px solid var(--line);
-      border-radius: 16px;
-      background: #fffefb;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .option:not(:disabled):hover {
-      transform: translateY(-1px);
-      border-color: #76a99c;
-      background: #f9fcf9;
-      box-shadow: 0 7px 18px rgba(23, 81, 69, 0.07);
-    }
-
-    .option:focus-visible {
-      outline: 3px solid rgba(18, 107, 92, 0.28);
-      outline-offset: 2px;
-    }
-
-    .option:disabled { cursor: default; opacity: 1; }
-
-    .option-key {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      color: #2d6559;
-      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-      font-size: 0.9rem;
-      font-weight: 800;
-      border-radius: 11px;
-      background: #edf4f1;
-    }
-
-    .option-text {
-      min-width: 0;
-      padding-top: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .option-mark {
-      color: transparent;
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 36px;
-      text-align: center;
-    }
-
-    .option.correct { border-color: var(--success-line); background: var(--success-bg); }
-    .option.correct .option-key { color: #fff; background: var(--success); }
-    .option.correct .option-mark { color: var(--success); }
-
-    .option.wrong { border-color: var(--danger-line); background: var(--danger-bg); }
-    .option.wrong .option-key { color: #fff; background: var(--danger); }
-    .option.wrong .option-mark { color: var(--danger); }
-
-    .feedback {
-      display: flex;
-      gap: 14px;
-      margin-top: 22px;
-      padding: 18px;
-      border: 1px solid;
-      border-radius: 16px;
-      animation: rise 0.24s ease both;
-    }
-
-    .feedback.correct { border-color: var(--success-line); background: var(--success-bg); }
-    .feedback.incorrect { border-color: var(--danger-line); background: var(--danger-bg); }
-
-    .feedback-icon {
-      display: grid;
-      place-items: center;
-      flex: 0 0 34px;
-      width: 34px;
-      height: 34px;
-      margin-top: 2px;
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 800;
-      border-radius: 50%;
-    }
-
-    .feedback.correct .feedback-icon { background: var(--success); }
-    .feedback.incorrect .feedback-icon { background: var(--danger); }
-    .feedback-body { min-width: 0; }
-
-    .feedback-title {
-      margin: 0;
-      color: var(--ink);
-      font-size: 1rem;
-      font-weight: 800;
-      line-height: 1.55;
-    }
-
-    .feedback-answer {
-      margin: 2px 0 0;
-      color: #35524b;
-      font-size: 0.92rem;
-      font-weight: 600;
-      overflow-wrap: anywhere;
-    }
-
-    .explanation {
-      margin: 8px 0 0;
-      color: #35524b;
-      font-size: 0.93rem;
-      line-height: 1.82;
-      overflow-wrap: anywhere;
-    }
-
-    .explanation-label {
-      margin-right: 6px;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 48px;
-      margin-top: 26px;
-    }
-
-    .hint {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.84rem;
-      line-height: 1.6;
-    }
-
-    .hint-dot {
-      flex: none;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
-
-    .primary-btn {
-      appearance: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex: none;
-      min-height: 48px;
-      padding: 11px 22px;
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 700;
-      border: 0;
-      border-radius: 13px;
-      background: var(--accent);
-      box-shadow: 0 8px 20px rgba(15, 93, 80, 0.18);
-      cursor: pointer;
-      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      user-select: none;
+      line-height: 1.3;
     }
 
-    .primary-btn:hover { background: var(--accent-deep); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(15, 93, 80, 0.24); }
-    .primary-btn .arrow { transition: transform 0.16s ease; }
-    .primary-btn:hover .arrow { transform: translateX(3px); }
-
-    .result-card { text-align: center; }
-
-    .result-kicker {
-      margin: 2px 0 6px;
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
+    .btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      border-color: var(--border-hover);
     }
 
-    .result-score {
-      margin: 0;
-      color: var(--accent-deep);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(4.2rem, 11vw, 6.4rem);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.045em;
-      font-variant-numeric: tabular-nums;
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
-    .result-score span {
-      margin-left: 4px;
-      color: var(--muted);
-      font-size: 0.34em;
-      font-weight: 500;
-      letter-spacing: 0;
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .result-title {
-      margin: 8px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(1.42rem, 3vw, 1.9rem);
-      line-height: 1.45;
-      outline: none;
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
     }
 
-    .result-message {
-      max-width: 545px;
-      margin: 8px auto 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.8;
-      text-wrap: pretty;
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+      filter: brightness(1.06);
     }
 
-    .result-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 28px;
-      text-align: left;
-    }
-
-    .result-stat {
-      padding: 13px 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface-soft);
-    }
-
-    .result-stat span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.77rem;
+    [data-theme="dark"] .btn-primary {
+      color: #0b1120;
       font-weight: 600;
     }
 
-    .result-stat strong {
-      display: block;
-      margin-top: 1px;
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.45rem;
-      line-height: 1.35;
-      font-variant-numeric: tabular-nums;
+    .btn-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
     }
 
-    .review-block {
-      margin-top: 34px;
-      padding-top: 28px;
-      text-align: left;
-      border-top: 1px solid var(--line);
+    .mobile-sheet-btn {
+      display: none;
     }
 
-    .review-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 0 0 14px;
-    }
-
-    .review-heading h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      line-height: 1.5;
-    }
-
-    .review-count { color: var(--muted); font-size: 0.8rem; }
-    .review-list { display: grid; gap: 10px; }
-
-    .review-item {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fffefb;
-    }
-
-    .review-item summary {
+    /* 主布局 */
+    .container {
+      max-width: 1140px;
+      margin: 20px auto 0;
+      padding: 0 16px;
       display: grid;
-      grid-template-columns: 30px minmax(0, 1fr) auto 20px;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 22px;
       align-items: start;
-      gap: 11px;
-      padding: 13px 15px;
-      cursor: pointer;
-      list-style: none;
     }
 
-    .review-item summary::-webkit-details-marker { display: none; }
-    .review-item summary:hover { background: #f8fbf8; }
-
-    .review-no {
-      display: grid;
-      place-items: center;
-      width: 27px;
-      height: 27px;
-      color: var(--muted);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      border-radius: 8px;
-      background: #eef4f0;
+    /* 完成横幅 */
+    .summary-banner {
+      background: var(--surface);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      display: none;
     }
 
-    .review-stem {
-      min-width: 0;
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .review-badge {
-      margin-top: 1px;
-      padding: 2px 8px;
-      color: var(--danger);
-      font-size: 0.7rem;
-      font-weight: 700;
-      white-space: nowrap;
-      border-radius: 999px;
-      background: var(--danger-bg);
-    }
-
-    .review-toggle {
-      color: var(--muted);
-      font-size: 1.1rem;
-      line-height: 1.5;
-      text-align: center;
-      transition: transform 0.18s ease;
-    }
-
-    .review-item[open] .review-toggle { transform: rotate(45deg); }
-
-    .review-body {
-      padding: 0 16px 16px 57px;
-      border-top: 1px solid #edf1ed;
-    }
-
-    .answer-compare {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin: 13px 0 11px;
-    }
-
-    .answer-choice {
-      padding: 9px 11px;
-      font-size: 0.85rem;
-      line-height: 1.7;
-      border-radius: 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .answer-choice.yours { color: #71392d; background: var(--danger-bg); }
-    .answer-choice.answer { color: #225e46; background: var(--success-bg); }
-
-    .answer-choice small {
+    .summary-banner.visible {
       display: block;
-      margin-bottom: 1px;
-      color: inherit;
-      font-size: 0.69rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      opacity: 0.78;
     }
 
-    .review-explanation {
-      margin: 0;
-      color: #3c5750;
-      font-size: 0.89rem;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    .review-explanation strong { color: var(--accent); }
-
-    .perfect {
+    .summary-header {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      padding: 15px 17px;
-      color: #285e47;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border: 1px solid var(--success-line);
-      border-radius: 14px;
-      background: var(--success-bg);
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .perfect-mark {
-      display: grid;
-      place-items: center;
-      flex: none;
-      width: 30px;
-      height: 30px;
-      color: #fff;
+    .summary-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .summary-score {
+      font-size: 26px;
       font-weight: 800;
-      border-radius: 50%;
-      background: var(--success);
+      color: var(--primary);
     }
 
-    .result-actions { display: flex; justify-content: center; margin-top: 26px; }
+    .summary-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
 
-    .page-footer {
-      margin: 20px 0 0;
-      color: #6d807a;
-      font-size: 0.76rem;
-      letter-spacing: 0.04em;
+    .summary-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 模式提示条 */
+    .mode-pill-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* 题目卡片 */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 84px;
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.answered-correct {
+      border-color: var(--correct-border);
+    }
+
+    .question-card.answered-wrong {
+      border-color: var(--wrong-border);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .q-index {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .q-status.correct {
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .q-status.wrong {
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .q-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.996);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-hover);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .opt-letter {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .opt-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .opt-mark {
+      font-weight: 700;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 判定状态样式 */
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--text);
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--correct);
+      border-color: var(--correct);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .option-btn.is-correct .opt-letter {
+      color: #052e16;
+    }
+
+    .option-btn.is-correct .opt-mark {
+      color: var(--correct);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--text);
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--wrong);
+      border-color: var(--wrong);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .option-btn.is-wrong .opt-letter {
+      color: #450a0a;
+    }
+
+    .option-btn.is-wrong .opt-mark {
+      color: var(--wrong);
+    }
+
+    .option-btn.is-muted {
+      opacity: 0.62;
+    }
+
+    /* 解析框 */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--primary);
+      font-size: 14px;
+      color: var(--text-secondary);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .explanation-box.correct-exp {
+      border-left-color: var(--correct);
+    }
+
+    .explanation-box.wrong-exp {
+      border-left-color: var(--wrong);
+    }
+
+    .exp-header {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 单题模式底部翻页栏 */
+    .single-nav {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 右侧边栏 / 移动端抽屉 */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
       text-align: center;
     }
 
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(7px); }
-      to { opacity: 1; transform: translateY(0); }
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
     }
 
-    @media (max-width: 720px) {
-      .hero {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 19px;
-        margin-bottom: 22px;
+    .stat-value.correct {
+      color: var(--correct);
+    }
+
+    .stat-value.wrong {
+      color: var(--wrong);
+    }
+
+    .stat-value.primary {
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .sidebar-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .q-dot {
+      aspect-ratio: 1;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .q-dot:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .q-dot.active {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .q-dot.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .q-dot.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-actions .btn {
+      width: 100%;
+      padding: 9px 12px;
+    }
+
+    .sheet-backdrop {
+      display: none;
+    }
+
+    .sheet-close-bar {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-3px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 响应式布局：平板与手机 */
+    @media (max-width: 920px) {
+      .container {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
       }
 
-      .hero-copy { max-width: none; }
+      .mobile-sheet-btn {
+        display: inline-flex;
+      }
 
-      .score-card {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
+      .kbd-hint {
+        display: none;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        z-index: 60;
+        border-radius: 20px 20px 0 0;
+        max-height: 82vh;
+        overflow-y: auto;
+        transform: translateY(105%);
+        transition: transform 0.25s ease;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.2);
+        padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .sidebar.open {
+        transform: translateY(0);
+      }
+
+      .sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        background: rgba(15, 23, 42, 0.45);
+      }
+
+      .sheet-backdrop.open {
+        display: block;
+      }
+
+      .sheet-close-bar {
+        display: flex;
         align-items: center;
-        flex: none;
-        gap: 0 16px;
-        width: 100%;
-        padding: 13px 15px;
-        border-radius: 18px;
+        justify-content: space-between;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border);
       }
 
-      .score-label { grid-column: 1; }
-      .score-number { grid-column: 1; grid-row: 2; }
-      .score-number strong { font-size: 2.1rem; }
+      .sheet-close-title {
+        font-weight: 700;
+        font-size: 15px;
+      }
 
-      .restart-btn {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-        align-self: center;
-        width: auto;
-        margin-top: 0;
-        padding: 9px 13px;
+      .q-grid {
+        grid-template-columns: repeat(7, 1fr);
       }
     }
 
-    @media (max-width: 520px) {
-      .page { padding-top: 24px; padding-bottom: 26px; }
-      h1 { font-size: clamp(2.35rem, 12vw, 3rem); }
-      .intro { margin-top: 11px; font-size: 0.91rem; }
-      .eyebrow { font-size: 0.7rem; letter-spacing: 0.12em; }
-      .card { border-radius: 21px; }
-      .question-text { margin: 19px 0 20px; line-height: 1.6; }
+    @media (max-width: 540px) {
+      .topbar-inner {
+        padding: 10px 12px;
+      }
 
-      .option {
-        grid-template-columns: 34px minmax(0, 1fr) 19px;
-        gap: 10px;
-        padding: 13px 13px;
+      .brand-sub {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 15.5px;
+      }
+
+      .container {
+        padding: 0 12px;
+      }
+
+      .question-card {
+        padding: 16px;
         border-radius: 14px;
       }
 
-      .option-key { width: 34px; height: 34px; border-radius: 10px; }
-      .option-mark { line-height: 34px; text-align: right; }
-      .feedback { padding: 15px; gap: 11px; border-radius: 14px; }
-      .feedback-icon { flex-basis: 30px; width: 30px; height: 30px; }
-      .card-footer { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 22px; }
-      .primary-btn { width: 100%; }
-      .result-stats { gap: 8px; }
-      .result-stat { padding: 11px 10px; }
-      .result-stat strong { font-size: 1.3rem; }
-      .review-item summary { grid-template-columns: 27px minmax(0, 1fr) auto 15px; gap: 7px; padding: 12px 11px; }
-      .review-body { padding: 0 12px 13px; }
-      .answer-compare { grid-template-columns: 1fr; }
+      .q-title {
+        font-size: 15.5px;
+      }
+
+      .option-btn {
+        padding: 12px 13px;
+        font-size: 14.5px;
+        gap: 10px;
+      }
+
+      .q-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
@@ -773,414 +770,871 @@
   </style>
 </head>
 <body>
-  <div class="page">
-    <header class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>信息经济学 · 单项选择</p>
-        <h1>随堂练习</h1>
-        <p class="intro">每次打开都会重新打乱题目与选项。选定答案后立即反馈，36 道题练完再集中回顾错题。</p>
+  <!-- 顶部导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">经</span>
+        <div>
+          <h1 class="brand-title">信息经济学 · 答题练习</h1>
+          <span class="brand-sub">题目与选项每次加载自动随机乱序 · 点击即判分</span>
+        </div>
       </div>
-      <aside class="score-card" id="scoreCard" aria-label="当前答对 0 题，共 36 题">
-        <span class="score-label">本次答对</span>
-        <div class="score-number"><strong id="scoreValue">0</strong><span>/ 36</span></div>
-        <button class="restart-btn" id="restartTopBtn" type="button"><span aria-hidden="true">↻</span> 重新开始</button>
-      </aside>
-    </header>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="viewModeBtn" title="切换整卷列表或单题卡片视图">单题模式</button>
+        <button type="button" class="btn" id="reshuffleTopBtn" title="重新打乱所有题目与选项顺序">重新乱序</button>
+        <button type="button" class="btn mobile-sheet-btn" id="openSheetBtn">答题卡 (<span id="mobileProgressText">0/33</span>)</button>
+        <button type="button" class="btn" id="themeBtn" aria-label="切换深浅色主题">深色</button>
+      </div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
 
-    <section class="progress-panel" aria-label="答题进度">
-      <div class="progress-copy">
-        <span id="progressLabel">已作答 0 / 36</span>
-        <span id="progressPercent">0%</span>
-      </div>
-      <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="36" aria-valuenow="0" aria-valuetext="已作答 0 题，共 36 题">
-        <span class="progress-fill" id="progressFill"></span>
-      </div>
-    </section>
-
+  <!-- 主体容器 -->
+  <div class="container">
     <main>
-      <section class="card quiz-card" id="quizView" aria-labelledby="questionHeading">
-        <div class="card-topline">
-          <span class="tag" id="categoryTag"></span>
-          <span class="counter" id="counter"></span>
+      <!-- 完成统计卡片 -->
+      <section class="summary-banner" id="summaryBanner" aria-live="polite">
+        <div class="summary-header">
+          <div class="summary-title" id="summaryTitle">本轮练习已完成！</div>
+          <div class="summary-score" id="summaryScore">100%</div>
         </div>
-        <h2 class="question-text" id="questionHeading" tabindex="-1"></h2>
-        <div class="options" id="options" role="group" aria-labelledby="questionHeading"></div>
-
-        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
-          <div class="feedback-icon" id="feedbackIcon" aria-hidden="true"></div>
-          <div class="feedback-body">
-            <p class="feedback-title" id="feedbackTitle"></p>
-            <p class="feedback-answer" id="feedbackAnswer"></p>
-            <p class="explanation"><span class="explanation-label">解析</span><span id="explanationText"></span></p>
-          </div>
-        </div>
-
-        <div class="card-footer">
-          <p class="hint" id="hint"><span class="hint-dot" aria-hidden="true"></span><span id="hintText">请选择一个选项，选定后立即显示结果。</span></p>
-          <button class="primary-btn" id="nextBtn" type="button" hidden><span id="nextLabel">下一题</span><span class="arrow" aria-hidden="true">→</span></button>
+        <p class="summary-desc" id="summaryDesc"></p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-wrong" id="summaryRetryWrongBtn">错题重练</button>
+          <button type="button" class="btn btn-primary" id="summaryRestartBtn">全部重新乱序练习</button>
         </div>
       </section>
 
-      <section class="card result-card" id="resultView" aria-labelledby="resultTitle" hidden>
-        <p class="result-kicker">练习完成</p>
-        <p class="result-score"><strong id="resultScore">0</strong><span>/ 36</span></p>
-        <h2 class="result-title" id="resultTitle" tabindex="-1"></h2>
-        <p class="result-message" id="resultMessage"></p>
+      <!-- 当前模式状态栏 -->
+      <div class="mode-pill-bar">
+        <span class="tag-pill" id="roundBadge">全部题库 · 随机顺序（共 33 题）</span>
+        <span id="shuffleTimestamp">本次题目与选项均已随机打乱</span>
+      </div>
 
-        <div class="result-stats">
-          <div class="result-stat"><span>答对</span><strong id="resultCorrect">0</strong></div>
-          <div class="result-stat"><span>答错</span><strong id="resultIncorrect">0</strong></div>
-          <div class="result-stat"><span>正确率</span><strong id="resultAccuracy">0%</strong></div>
-        </div>
-
-        <div class="review-block" id="reviewBlock"></div>
-        <div class="result-actions">
-          <button class="primary-btn" id="againBtn" type="button">再练一次 <span aria-hidden="true">↻</span></button>
-        </div>
-      </section>
+      <!-- 题目列表/卡片容器 -->
+      <div class="quiz-list" id="quizContainer"></div>
     </main>
 
-    <p class="page-footer">随机出题 · 即时反馈 · 可离线使用</p>
+    <!-- 移动端遮罩 -->
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+    <!-- 侧边栏答题卡与统计 -->
+    <aside class="sidebar" id="sidebar" aria-label="答题统计与题号导航">
+      <div class="sheet-close-bar">
+        <span class="sheet-close-title">答题统计与导航</span>
+        <button type="button" class="btn" id="closeSheetBtn">收起</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value primary" id="statAnswered">0/33</div>
+          <div class="stat-label">已答进度</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value primary" id="statAccuracy">--</div>
+          <div class="stat-label">当前正确率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value correct" id="statCorrect">0</div>
+          <div class="stat-label">回答正确</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value wrong" id="statWrong">0</div>
+          <div class="stat-label">回答错误</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-title">
+        <span>题号导航</span>
+        <span style="font-weight: 400; font-size: 12px; color: var(--text-muted);">点击跳转</span>
+      </div>
+      <div class="q-grid" id="questionGrid"></div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="btn btn-wrong" id="retryWrongBtn" disabled>仅练错题 (0)</button>
+        <button type="button" class="btn btn-primary" id="reshuffleSideBtn">全部重新乱序开始</button>
+      </div>
+    </aside>
   </div>
 
-  <noscript>
-    <p style="max-width: 680px; margin: -18px auto 30px; padding: 14px 18px; color: #71392d; background: #fff2ed; border: 1px solid #eab5a9; border-radius: 12px; text-align: center; font-family: sans-serif;">此练习需要启用 JavaScript 才能打乱题目并显示即时反馈。</p>
-  </noscript>
-
   <script>
-    (() => {
-      "use strict";
+    // 题库数据：完整对应《信息经济学》33条核心知识点
+    const QUESTION_BANK = [
+      {
+        kp: 1,
+        question: "信息经济学所采用的基本研究方法主要包括哪三种？",
+        correct: "系统方法、信息方法和反馈方法",
+        distractors: [
+          "实证方法、规范方法和博弈方法",
+          "归纳方法、演绎方法和统计方法",
+          "微观分析法、宏观分析法和计量分析法"
+        ],
+        explanation: "信息经济学的研究方法主要包括系统方法、信息方法和反馈方法。"
+      },
+      {
+        kp: 2,
+        question: "在信息经济学中，“信息”的本质被界定为什么？",
+        correct: "市场参加者的市场知识与经济环境中的时间状态（主客观不确定性）之间概率性建构的知识差",
+        distractors: [
+          "消除市场交易中一切风险的确定性数据集合",
+          "政府或权威机构向社会公开发布的宏观统计指标",
+          "信息载体在物理信道中传输的二进制编码总量"
+        ],
+        explanation: "信息经济学中的信息本质上是一种市场参加者的市场知识与经济环境中的时间状态（主客观不确定性）之间概率性建构的知识差。"
+      },
+      {
+        kp: 3,
+        question: "衡量信息量大小通常采用哪两种度量方法？",
+        correct: "基于数据量的信息度量方法与基于概率的信息度量方法",
+        distractors: [
+          "基于成本的信息度量方法与基于收益的信息度量方法",
+          "基于时间的信息度量方法与基于空间的信息度量方法",
+          "基于主观效用的度量方法与基于客观价值的度量方法"
+        ],
+        explanation: "信息量大小的度量有两种方法：一种是基于数据量的信息度量方法；另一种是基于概率的信息度量方法。"
+      },
+      {
+        kp: 4,
+        question: "构成信息运动的三个基本要素是？",
+        correct: "信源（信息发送者）、信宿（信息接收者）和载体",
+        distractors: [
+          "委托人、代理人和市场机制",
+          "数据、知识和决策方案",
+          "编码器、解码器和噪声源"
+        ],
+        explanation: "信息运动的三个要素包括：信源（即信息发送者）、信宿（即信息接收者）和载体。"
+      },
+      {
+        kp: 5,
+        question: "在经济系统中，关于“不确定性”的理解，下列表述正确的是？",
+        correct: "市场行为者面临的、直接或间接影响经济活动的那些难以完全和准确加以观察、测定、分析和预见的各种因素",
+        distractors: [
+          "市场行为者完全可以通过历史数据精确预测但尚未发生的经济事件",
+          "仅由自然灾害等外部不可抗力引发、与市场主体行为无关的偶然冲击",
+          "市场交易双方因合同条款书写疏漏而产生的法律纠纷概率"
+        ],
+        explanation: "经济系统中的不确定性是指市场行为者面临的、直接或间接影响经济活动的那些难以完全和准确加以观察、测定、分析和预见的各种因素。"
+      },
+      {
+        kp: 6,
+        question: "在经济活动中，按照经济主体对风险的态度差异，可将其划分为哪三种类型？",
+        correct: "风险厌恶、风险中性和风险爱好",
+        distractors: [
+          "风险规避、风险转移和风险自留",
+          "风险偏好、风险分散和风险对冲",
+          "风险悲观、风险理性和风险盲目"
+        ],
+        explanation: "经济主体对风险的态度存在差异，可分为风险厌恶、风险中性和风险爱好三种类型。"
+      },
+      {
+        kp: 7,
+        question: "在市场交易活动中，所有市场参与者都可以获取到的那部分关于某种经济环境状态的公有信息，被称为？",
+        correct: "公共信息",
+        distractors: [
+          "对称信息",
+          "完全信息",
+          "外部信息"
+        ],
+        explanation: "公共信息是指在市场交易活动中所有市场参与者都可以获取到的那部分关于某种经济环境状态的公有信息。"
+      },
+      {
+        kp: 8,
+        question: "下列关于“私有信息”的说法，正确的是？",
+        correct: "私有信息是相对于公共信息而言的，指在市场交易中个别市场参与者所拥有的具有独占性的市场知识",
+        distractors: [
+          "私有信息仅指个人隐私数据，不具备任何市场交易价值",
+          "私有信息是一经产生便自动向全体市场成员公开的市场信号",
+          "私有信息只能在非市场化的行政组织内部流转"
+        ],
+        explanation: "私有信息相对于公共信息而言，是指在市场交易中，个别市场参与者所拥有的具有独占性的市场知识。"
+      },
+      {
+        kp: 9,
+        question: "下列各项中，【不属于】信息不完全性存在原因的是？",
+        correct: "市场上的公共信息在法律上禁止自由传播",
+        distractors: [
+          "人类获取信息需要付出信息搜寻成本",
+          "人类接收信息的能力是有限的",
+          "人类处理信息的能力是有限的"
+        ],
+        explanation: "信息的不完全性存在的原因有三点：①获取信息需付出信息搜寻成本；②人类接收信息的能力有限；③人类处理信息的能力有限。公共信息并非法律禁止传播，因此不属于其原因。"
+      },
+      {
+        kp: 10,
+        question: "在某种相互对应的经济人关系中，如果对应双方都掌握对方所具备的信息度量，这种状态下的信息被称为？",
+        correct: "对称信息",
+        distractors: [
+          "公共信息",
+          "垄断信息",
+          "冗余信息"
+        ],
+        explanation: "对称信息是指在某种相互对应的经济人关系中，对应双方都掌握对方所具备的信息度量。"
+      },
+      {
+        kp: 11,
+        question: "下列哪一项【不属于】信息经济的主要特征？",
+        correct: "高耗能与物质资源粗放投入型经济",
+        distractors: [
+          "信息和知识密集型经济",
+          "虚拟经济与创新型经济",
+          "再生型与低耗高效型经济"
+        ],
+        explanation: "信息经济的特征包括：①信息和知识密集型经济；②虚拟经济；③创新型经济；④再生型经济；⑤低耗高效型经济。高耗能与物质资源粗放投入是传统粗放型工业经济的特征，与信息经济相反。"
+      },
+      {
+        kp: 12,
+        question: "按照博弈参与人之间是否能够达成具有约束力的协议，博弈论通常可以划分为？",
+        correct: "合作博弈和非合作博弈",
+        distractors: [
+          "静态博弈和随机博弈",
+          "零和博弈和常和博弈",
+          "卖方博弈和买方博弈"
+        ],
+        explanation: "博弈论可以划分为合作博弈和非合作博弈。"
+      },
+      {
+        kp: 13,
+        question: "在涉及非对称信息的委托代理关系中，关于“委托人”与“代理人”的界定，正确的是？",
+        correct: "具有信息优势的一方为代理人，处于信息劣势的一方为委托人",
+        distractors: [
+          "具有信息优势的一方为委托人，处于信息劣势的一方为代理人",
+          "拥有资金所有权的一方必然为代理人，提供劳务的一方必然为委托人",
+          "先发出交易要约的一方为代理人，后接受要约的一方为委托人"
+        ],
+        explanation: "委托代理关系泛指任何一种涉及非对称信息的交易，在交易中具有信息优势的一方为代理人（agent），处于信息劣势的一方为委托人（principal）。"
+      },
+      {
+        kp: 14,
+        question: "信息经济学通常将“道德风险”划分为哪两类？",
+        correct: "隐藏行动的道德风险和隐藏信息的道德风险",
+        distractors: [
+          "事前违约的道德风险和事后赔偿的道德风险",
+          "买方垄断的道德风险和卖方欺诈的道德风险",
+          "系统性道德风险和非系统性道德风险"
+        ],
+        explanation: "道德风险分为隐藏行动的道德风险和隐藏信息的道德风险。"
+      },
+      {
+        kp: 15,
+        question: "下列属于常见“激励工资制度”基本形式的是？",
+        correct: "租金制、分成制",
+        distractors: [
+          "计时制、计件淘汰制",
+          "年功序列制、固定津贴制",
+          "最低保障制、平均分配制"
+        ],
+        explanation: "激励工资制度主要包括租金制和分成制。"
+      },
+      {
+        kp: 16,
+        question: "“效率工资理论”的核心观点是什么？",
+        correct: "工人工作的效率与工人的工资有很大的相关性，高工资使工人的工作效率更高",
+        distractors: [
+          "企业应当尽量压低工资至市场最低水平，从而实现利润最大化",
+          "工人的工作效率仅取决于生产设备的技术水平，与工资高低无关",
+          "工资水平由工人的工作年限唯一决定，与产出效率呈负相关"
+        ],
+        explanation: "效率工资理论认为，工人工作的效率与工人的工资有很大的相关性，高工资能够使工人的工作效率更高。"
+      },
+      {
+        kp: 17,
+        question: "在非物质激励（精神激励）中，主要包含哪些核心内容？",
+        correct: "社会地位、个人尊重和自我成就感",
+        distractors: [
+          "年终现金分红、股票期权和住房补贴",
+          "带薪休假折现、交通津贴和餐饮补助",
+          "绩效奖金、超额提成和岗位津贴"
+        ],
+        explanation: "非物质激励（精神激励）主要包括社会地位、个人尊重和自我成就感等内容；其余选项均属于物质激励。"
+      },
+      {
+        kp: 18,
+        question: "导致市场出现“逆向选择”问题的根本原因是什么？",
+        correct: "委托人和代理人之间的信息不对称",
+        distractors: [
+          "政府对商品最高限价的行政干预",
+          "市场商品供给总量远小于需求总量",
+          "消费者对商品品牌缺乏忠诚度"
+        ],
+        explanation: "逆向选择问题来自于委托人和代理人之间的信息不对称，信息不对称是导致逆向选择问题的根源。"
+      },
+      {
+        kp: 19,
+        question: "逆向选择问题的产生需要具备三个基本要素，下列表述中【错误】的一项是？",
+        correct: "优质产品卖家的生产成本更低，因此总是主动驱逐劣质产品卖家",
+        distractors: [
+          "市场产品质量是一个随机变量",
+          "市场参与双方（委托人与代理人）关于产品质量的信息是不对称的",
+          "由于成本优势，劣质产品卖家比优质产品卖家更乐意以较低价格交易"
+        ],
+        explanation: "逆向选择问题的三个要素为：①市场产品质量是一个随机变量；②市场参与双方关于产品质量的信息不对称；③由于成本优势，劣质产品卖家比优质产品卖家更乐意以较低价格交易。“优质产品卖家成本更低并驱逐劣质卖家”与事实相反。"
+      },
+      {
+        kp: 20,
+        question: "在同一种商品的市场交易中，造成“价格离散”现象的原因【不包括】下列哪一项？",
+        correct: "所有消费者均拥有零成本的完全市场信息",
+        distractors: [
+          "市场是变化和分散的",
+          "商品异质性及其时空特征",
+          "商品销售条件的差别和市场规模的变化"
+        ],
+        explanation: "造成价格离散的原因包括：①市场是变化和分散的；②商品异质性及其时空特征；③商品销售条件的差别和市场规模的变化。若所有消费者均拥有零成本完全信息，价格将趋于单一均衡价而非价格离散。"
+      },
+      {
+        kp: 21,
+        question: "信息搜寻理论通常把市场搜寻方式划分为哪两类？",
+        correct: "固定样本搜寻和连续搜寻",
+        distractors: [
+          "主动搜寻和被动搜寻",
+          "线上搜寻和线下搜寻",
+          "随机漫步搜寻和定向委托搜寻"
+        ],
+        explanation: "搜寻理论把搜寻分为固定样本搜寻和连续搜寻。"
+      },
+      {
+        kp: 22,
+        question: "信息商品成本最突出的主要特征之一是什么？",
+        correct: "它的生产成本集中于它的原始拷贝成本",
+        distractors: [
+          "它的复制成本随复制数量增加而呈指数级递增",
+          "它的研发固定成本极低，而单件边际传输成本极高",
+          "它的生产成本与物质产品的原材料消耗完全相同"
+        ],
+        explanation: "信息商品成本的主要特征之一是它的生产成本高度集中于它的原始拷贝成本（即第一份拷贝的高固定/沉没成本，而后续复制的边际成本极低）。"
+      },
+      {
+        kp: 23,
+        question: "下列哪一组全部属于信息商品常见的定价策略？",
+        correct: "差别定价、捆绑销售、渗透定价、拉姆齐价格",
+        distractors: [
+          "统一定价、计划配给定价、成本加成定价、行政指导定价",
+          "倾销定价、拍卖定价、随机摇号定价、固定汇率定价",
+          "完全竞争边际成本定价、单一垄断高价、工时折算定价、易货定价"
+        ],
+        explanation: "信息商品的常见定价策略包括：差别定价、捆绑销售、渗透定价、拉姆齐价格。"
+      },
+      {
+        kp: 24,
+        question: "以提供各种信息来满足用户需要的信息交换场所，在信息经济学中被称为？",
+        correct: "信息市场",
+        distractors: [
+          "信息载体库",
+          "知识产权中心",
+          "数据通信网"
+        ],
+        explanation: "信息市场是以提供各种信息来满足用户需要的信息交换的场所。"
+      },
+      {
+        kp: 25,
+        question: "信息资源可以从多个角度进行类型划分，下列哪一项属于其常见的划分角度组合？",
+        correct: "性质、载体、表现形态、构成要素、组成关系、空间位置",
+        distractors: [
+          "汇率水平、通货膨胀率、利率期限结构",
+          "风险厌恶度、工资分成比例、边际税率",
+          "搜寻次数、价格离散度、原始拷贝折旧率"
+        ],
+        explanation: "信息资源的类型划分角度包括：性质、载体、表现形态、构成要素、组成关系、空间位置。"
+      },
+      {
+        kp: 26,
+        question: "关于“信息资源稀缺的原因”，下列说法正确的是？",
+        correct: "开发信息资源需投入成本且受人力物力财力限制；同时特定技术条件下信息资源固定的总效用会随使用次数增多而逐渐衰减直至被“磨损”掉",
+        distractors: [
+          "信息资源一旦被某个人使用一次，其物理载体就会立刻彻底消失",
+          "信息资源的开发不需要任何经济成本，但受限于国家法律配额限制",
+          "信息资源的总效用会随使用次数增多而无限膨胀，从而导致市场供给停滞"
+        ],
+        explanation: "信息资源稀缺的原因有二：①开发需相应成本投入，特定经济行为者受人力、物力、财力限制，拥有量有限；②既定技术和资源条件下，信息资源固定的总效用随被使用次数增多会逐渐衰减，衰减到零时即被“磨损”掉，不再具有经济意义。"
+      },
+      {
+        kp: 27,
+        question: "由于信息数量过于庞大且鱼龙混杂，而人的处理能力和时间有限（即人脑或注意力的相对稀缺），导致人们无法满足对信息的需求。这属于哪一层次的信息资源稀缺？",
+        correct: "利用层次上的信息资源稀缺",
+        distractors: [
+          "生产论层次上的信息资源稀缺",
+          "认识论层次上的信息资源稀缺",
+          "获取层次上的信息资源稀缺"
+        ],
+        explanation: "信息资源稀缺表现在三个层次：①认识论层次（现有信息总体上不能满足对未知世界认识的需求）；②获取层次（因交易成本和时滞，供给数量不能满足需求）；③利用层次（因信息庞杂而人脑处理能力与注意力有限所导致的相对稀缺）。"
+      },
+      {
+        kp: 28,
+        question: "经济学中的“外部效应”通常表现为哪两种情形？",
+        correct: "消费外部效应和生产外部效应",
+        distractors: [
+          "委托外部效应和代理外部效应",
+          "搜寻外部效应和定价外部效应",
+          "存量外部效应和增量外部效应"
+        ],
+        explanation: "外部效应有两种情形：一种是消费外部效应；另一种是生产外部效应。"
+      },
+      {
+        kp: 29,
+        question: "下列哪一项【不属于】信息资源的主要经济功能？",
+        correct: "完全替代所有物质资料和劳动力，使实体生产不再需要任何物质投入",
+        distractors: [
+          "作为生产要素具有促进生产力发展的功能",
+          "具有协调各生产要素，保证经济活动正常进行的功能",
+          "在管理活动中，具有提高管理水平和管理效率的功能"
+        ],
+        explanation: "信息资源的经济功能包括：①作为生产要素促进生产力发展；②协调各生产要素，保证经济活动正常进行；③在管理活动中提高管理水平和管理效率。信息资源无法完全替代一切物质资料投入。"
+      },
+      {
+        kp: 30,
+        question: "信息资源配置的主要内容包括？",
+        correct: "时间配置、空间配置、数量配置（包括存量配置和增量配置）",
+        distractors: [
+          "信源配置、信道配置和信宿配置",
+          "价格配置、税收配置和补贴配置",
+          "个人配置、家庭配置和跨国配置"
+        ],
+        explanation: "信息资源配置的内容包括：时间配置、空间配置、数量配置（包括存量配置和增量配置）。"
+      },
+      {
+        kp: 31,
+        question: "培育、发展以智能化工具为代表的新的生产力并使之造福于社会的历史过程，被定义为？",
+        correct: "信息化",
+        distractors: [
+          "工业化",
+          "市场化",
+          "虚拟化"
+        ],
+        explanation: "信息化是指培育、发展以智能化工具为代表的新的生产力并使之造福于社会的历史过程。"
+      },
+      {
+        kp: 32,
+        question: "下列各项中，【不属于】提高信息产业运行效率措施的是？",
+        correct: "限制信息技术研发投入，缩减信息产业对劳动力的吸纳规模",
+        distractors: [
+          "刺激信息需求，促进信息技术的创新",
+          "增强全民信息素质，扩大信息人才队伍并加强信息人才培养",
+          "制定合理有效的政策，大力吸引投资并建立有效的风险投资机制"
+        ],
+        explanation: "提高信息产业运行效率的措施包括：①刺激信息需求；②促进信息技术创新；③增强全民信息素质，加大对劳动力吸纳力度，加强信息人才培养；④制定合理有效的政策；⑤大力吸引投资并建立有效的风险投资机制。"
+      },
+      {
+        kp: 33,
+        question: "从信息经济学的角度，下列哪一项准确界定了“企业信息化”？",
+        correct: "信息逐步成长为经济重要投入要素或依赖资源，信息要素的价值不断得到发挥和利用，信息价值在企业生产经营效益中的比重不断扩大的过程或状态",
+        distractors: [
+          "企业单纯采购计算机硬件设备并替代全部纸质办公用品的一次性采购行为",
+          "企业将所有主营业务全部转型为软件外包与互联网广告业务的战略重组过程",
+          "企业为应对监管要求而定期向社会披露财务报表的合规制度"
+        ],
+        explanation: "从信息经济学的角度，“企业信息化”被定义为“信息逐步成长为经济重要投入要素或依赖资源，信息要素的价值不断得到发挥和利用，信息价值在企业生产经营效益中的比重不断扩大过程或状态”。"
+      }
+    ];
 
-      const QUESTIONS = [{"id":1,"category":"基础概念与信息经济","stem":"按照材料，信息经济学的研究方法主要包括（ ）。","options":["观察方法、实验方法和归纳方法","成本收益分析、均衡分析和边际分析","统计方法、抽样方法和调查方法","系统方法、信息方法和反馈方法"],"answer":"D","explanation":"原文第 1 点明确列出系统方法、信息方法和反馈方法。"},{"id":2,"category":"基础概念与信息经济","stem":"信息经济学中的“信息”，在材料中被界定为（ ）。","options":["所有市场参与者都能无成本获取的、关于经济环境状态的公共知识","市场参加者的市场知识与经济环境中的时间状态（主客观不确定性）之间概率性建构的知识差","个别市场参与者拥有的、具有独占性的市场知识","对经济环境中的各种不确定性作出精确测度后形成的确定性知识"],"answer":"B","explanation":"原文第 2 点把信息界定为市场知识与经济环境中的时间状态（主客观不确定性）之间概率性建构的知识差，而不是确定的公共知识或私人知识。"},{"id":3,"category":"基础概念与信息经济","stem":"材料指出，信息量大小的度量方法分为哪两类？","options":["基于数据量的信息度量方法和基于概率的信息度量方法","基于信息成本的信息度量方法和基于市场价值的信息度量方法","基于信源数量的信息度量方法和基于信宿数量的信息度量方法","基于时间跨度的信息度量方法和基于空间范围的信息度量方法"],"answer":"A","explanation":"原文第 3 点将信息量大小的度量分为基于数据量的度量方法和基于概率的度量方法。"},{"id":4,"category":"基础概念与信息经济","stem":"信息运动的三个要素是（ ）。","options":["信息发送者、信息接收者和信息反馈者","信息内容、信息形式和信息技术","信源（信息发送者）、信宿（信息接收者）和载体","信源、信宿和信道"],"answer":"C","explanation":"原文第 4 点列出信源、信宿和载体三个要素；信源对应发送者，信宿对应接收者，不能用“信道”替换“载体”。"},{"id":5,"category":"基础概念与信息经济","stem":"在材料所述的经济系统中，不确定性是指（ ）。","options":["市场行为者面临的、直接或间接影响经济活动的、难以完全和准确观察、测定、分析和预见的各种因素","能够被完全观察、准确测定并加以预见的各种市场因素","仅由信息搜寻成本造成的、支付费用后即可彻底消除的认识偏差","风险偏好不同所引起的、只影响个人心理而不影响经济活动的因素"],"answer":"A","explanation":"原文第 5 点强调不确定性是市场行为者面临的、影响经济活动且难以完全和准确观察、测定、分析和预见的各种因素。"},{"id":6,"category":"基础概念与信息经济","stem":"材料将经济主体对风险的态度分为哪三种类型？","options":["风险识别、风险评估和风险应对","风险分散、风险转移和风险自留","风险承受、风险补偿和风险控制","风险厌恶、风险中性和风险爱好"],"answer":"D","explanation":"原文第 6 点将经济主体对风险的态度分为风险厌恶、风险中性和风险爱好。"},{"id":7,"category":"基础概念与信息经济","stem":"关于公共信息，下列说法符合材料的是（ ）。","options":["个别市场参与者所拥有的、具有独占性的市场知识","市场交易活动中所有市场参与者都可以获取的、关于某种经济环境状态的公有信息","只有公共部门才能拥有和使用的市场知识","市场交易双方都掌握对方所具备的信息度量"],"answer":"B","explanation":"原文第 7 点指出，公共信息是所有市场参与者都可以获取的、关于某种经济环境状态的公有信息。"},{"id":8,"category":"基础概念与信息经济","stem":"按照材料，私有信息是指（ ）。","options":["关于某种经济环境状态、所有市场参与者都可以获取的公有信息","信息生产者向所有使用者无偿提供的公共信息商品","在市场交易中个别参与者拥有的、具有独占性的市场知识","在相互对应的经济人关系中双方对等掌握的信息"],"answer":"C","explanation":"原文第 8 点指出，私有信息是个别市场参与者拥有的具有独占性的市场知识。"},{"id":9,"category":"基础概念与信息经济","stem":"下列哪项是材料指出的信息不完全性的原因？","options":["商品销售条件存在差别，市场规模会发生变化","市场产品质量是随机变量","劣质产品卖家因成本优势更愿意以较低价格交易","人类获取信息需要付出成本"],"answer":"D","explanation":"原文第 9 点把“人类获取信息需要付出成本”列为信息不完全性的原因之一，并将这种成本称为信息搜寻成本。"},{"id":10,"category":"基础概念与信息经济","stem":"除获取信息需要付出成本外，材料还把哪两个方面视为信息不完全性的原因？","options":["人类接收信息的能力有限和人类处理信息的能力有限","人类生产信息的能力有限和人类储存信息的能力有限","信息传播范围有限和信息载体种类有限","市场交易规模有限和商品销售条件有限"],"answer":"A","explanation":"原文第 9 点还指出，人类接收信息的能力有限，处理信息的能力也有限。"},{"id":11,"category":"基础概念与信息经济","stem":"按照材料，对称信息是指（ ）。","options":["所有市场参与者都可以获取的、关于某种经济环境状态的公有信息","个别市场参与者拥有的、具有独占性的市场知识","在某种相互对应的经济人关系中，对应双方都掌握对方所具备的信息度量","交易一方利用信息优势在事后隐藏自身行动所形成的信息状态"],"answer":"C","explanation":"原文第 10 点把对称信息界定为：在某种相互对应的经济人关系中，对应双方都掌握对方所具备的信息度量。"},{"id":12,"category":"基础概念与信息经济","stem":"下列哪一组表述都属于材料所说的信息经济特征？","options":["劳动密集型经济、虚拟经济和创新型经济","信息和知识密集型经济、虚拟经济、创新型经济和再生型经济","信息和知识密集型经济、虚拟经济、资源消耗型经济和低耗高效型经济","资本密集型经济、虚拟经济和高耗高效型经济"],"answer":"B","explanation":"原文第 11 点列举了信息和知识密集型、虚拟、创新型、再生型、低耗高效型五项特征；正确选项的表述均在其中，其余选项分别混入了劳动密集型、资源消耗型、资本密集型或高耗高效型等错误说法。"},{"id":13,"category":"博弈论与委托代理","stem":"按照材料，博弈论可以划分为哪两类？","options":["静态博弈与动态博弈","完全信息博弈与不完全信息博弈","零和博弈与正和博弈","合作博弈与非合作博弈"],"answer":"D","explanation":"原文第 12 点将博弈论划分为合作博弈和非合作博弈。"},{"id":14,"category":"博弈论与委托代理","stem":"在委托代理关系中，具有信息优势的一方和处于信息劣势的一方分别被称为（ ）。","options":["代理人；委托人","委托人；代理人","监督人；代理人","委托人；受托人"],"answer":"A","explanation":"原文第 13 点指出，具有信息优势的一方是代理人，处于信息劣势的一方是委托人。"},{"id":15,"category":"博弈论与委托代理","stem":"材料把道德风险分为哪两类？","options":["事前道德风险与事后道德风险","隐藏行动的道德风险与隐藏信息的道德风险","隐藏成本的道德风险与隐藏收益的道德风险","隐藏能力的道德风险与隐藏偏好的道德风险"],"answer":"B","explanation":"原文第 14 点把道德风险分为隐藏行动的道德风险和隐藏信息的道德风险。"},{"id":16,"category":"博弈论与委托代理","stem":"材料列出的激励工资制度是（ ）。","options":["计时工资制和计件工资制","固定工资制和利润分享制","租金制和分成制","最低工资制和效率工资制"],"answer":"C","explanation":"原文第 15 点列出的激励工资制度是租金制和分成制。"},{"id":17,"category":"博弈论与委托代理","stem":"材料所述效率工资理论的核心观点是（ ）。","options":["工人的工作效率与工资有很大相关性，高工资使工人的工作效率更高","工人的工作效率只取决于工作环境，与工资水平没有关系","降低工资可以节约成本，因此总能提高工人的工作效率","效率只来自自我成就感，物质工资对效率不起作用"],"answer":"A","explanation":"原文第 16 点指出，工人的工作效率与工资有很大相关性，高工资使工人的工作效率更高。"},{"id":18,"category":"博弈论与委托代理","stem":"在材料所说的非物质激励中，精神激励主要包括（ ）。","options":["工资、奖金和股权","租金、分成和效率工资","职业培训和岗位轮换","社会地位、个人尊重和自我成就感"],"answer":"D","explanation":"原文第 17 点指出，精神激励主要包括社会地位、个人尊重和自我成就感等内容。"},{"id":19,"category":"博弈论与委托代理","stem":"按照材料，逆向选择问题的根源是（ ）。","options":["市场产品质量是随机变量","信息搜寻成本导致价格出现离散","委托人与代理人之间的信息不对称","劣质产品卖家拥有成本优势"],"answer":"C","explanation":"原文第 18 点指出，逆向选择来自委托人与代理人之间的信息不对称，信息不对称是导致逆向选择的根源；产品质量随机和劣质品卖家的成本优势是相关条件或表现，并非材料所说的根源。"},{"id":20,"category":"博弈论与委托代理","stem":"在逆向选择问题中，材料对市场产品质量的设定是（ ）。","options":["产品质量对所有交易者而言都是确定的常量","产品质量是一个随机变量","产品质量只对买方确定，对卖方不确定","产品质量始终高于市场平均质量且不会变化"],"answer":"B","explanation":"原文第 19 点所列的第一个要素是市场产品质量为一个随机变量。"},{"id":21,"category":"博弈论与委托代理","stem":"下列哪一项完整表达了材料所述逆向选择问题需要具备的三个要素？","options":["产品质量是随机变量；交易双方关于产品质量的信息不对称；劣质产品卖家因成本优势更乐意以较低价格交易","产品质量是确定的；交易双方关于产品质量的信息对称；优质产品卖家因成本优势更乐意以较低价格交易","产品质量是随机变量；交易双方关于产品质量的信息对称；优质产品卖家因成本优势更乐意以较低价格交易","产品质量是随机变量；买方拥有全部质量信息而卖方不了解；优质产品卖家因成本优势更乐意以较低价格交易"],"answer":"A","explanation":"原文第 19 点要求同时具备：产品质量是随机变量；参与双方关于产品质量的信息不对称；劣质产品卖家因成本优势更乐意以较低价格交易。其余选项至少在其中一个要素上出错。"},{"id":22,"category":"博弈论与委托代理","stem":"按照材料，下列哪一项属于造成价格离散的原因？","options":["人类接收信息的能力和处理信息的能力有限","市场产品质量是一个随机变量","搜寻活动可分为固定样本搜寻和连续搜寻","商品具有异质性及其时空特征"],"answer":"D","explanation":"原文第 20 点列举的原因包括市场的变化和分散、商品异质性及其时空特征、销售条件的差别和市场规模的变化。其余选项分别属于信息不完全、逆向选择或搜寻理论的内容。"},{"id":23,"category":"博弈论与委托代理","stem":"材料把搜寻分为哪两类？","options":["固定样本搜寻和连续搜寻","公开搜寻和私下搜寻","事前搜寻和事后搜寻","价格搜寻和质量搜寻"],"answer":"A","explanation":"原文第 21 点把搜寻分为固定样本搜寻和连续搜寻。"},{"id":24,"category":"信息商品与信息市场","stem":"关于信息商品的成本，下列符合材料所述特征的是（ ）。","options":["生产成本主要来自每一次额外复制所增加的材料和人工","生产成本在原始拷贝和各次复制之间平均分配","生产成本集中于原始拷贝成本","生产成本主要由复制件的运输和销售费用构成"],"answer":"C","explanation":"原文第 22 点指出，信息商品成本的主要特征之一是生产成本集中于原始拷贝成本。"},{"id":25,"category":"信息商品与信息市场","stem":"材料列出的信息商品定价策略是（ ）。","options":["租金制、分成制、效率工资和差别工资","差别定价、捆绑销售、渗透定价和拉姆齐价格","固定样本搜寻、连续搜寻、价格离散和逆向选择","时间配置、空间配置、数量配置和存量配置"],"answer":"B","explanation":"原文第 23 点列出的定价策略包括差别定价、捆绑销售、渗透定价和拉姆齐价格。"},{"id":26,"category":"信息商品与信息市场","stem":"按照材料，信息市场是指（ ）。","options":["所有市场参与者都可以获取公共信息的公共信息系统","只从事信息技术研发和硬件销售的产业部门","信息资源在各生产要素之间进行时间配置的场所","以提供各种信息来满足用户需要的信息交换的场所"],"answer":"D","explanation":"原文第 24 点将信息市场界定为以提供各种信息来满足用户需要的信息交换场所。"},{"id":27,"category":"信息资源与信息化","stem":"下列哪组角度均见于材料对信息资源类型的划分？","options":["生产成本、复制数量和定价策略","信源、信宿和信息载体","性质、载体、表现形态和空间位置","时间配置、空间配置和数量配置"],"answer":"C","explanation":"原文第 25 点所列的划分角度包括性质、载体、表现形态、构成要素、组成关系和空间位置；列出的角度均在其中。"},{"id":28,"category":"信息资源与信息化","stem":"按照材料，下列哪项属于信息资源稀缺的原因？","options":["信息资源的开发需要相应的成本投入，经济行为者要拥有信息资源就必须付出代价","信息资源的总效用会随着使用次数的增加而不断提高","信息资源可以被无成本地无限复制，且不受技术和资源条件约束","信息商品的生产成本集中于原始拷贝成本"],"answer":"A","explanation":"原文第 26 点首先指出，开发信息资源需要投入相应的成本，经济行为者要拥有信息资源就必须付出代价。说总效用随使用增加而提高的说法与材料相反，说可无成本无限复制则否认了获取成本和条件约束；信息商品成本集中于原始拷贝是另一项成本特征，不是这里所述的稀缺原因。"},{"id":29,"category":"信息资源与信息化","stem":"材料所说的信息资源稀缺表现在哪三个层次？","options":["生产层次、交换层次和消费层次","认识论层次、供给层次和需求层次","获取层次、加工层次和传播层次","认识论层次、获取层次和利用层次"],"answer":"D","explanation":"原文第 27 点将信息资源稀缺分为认识论层次、获取层次和利用层次。"},{"id":30,"category":"信息资源与信息化","stem":"材料将外部效应分为哪两种情形？","options":["正外部效应与负外部效应","消费外部效应与生产外部效应","直接外部效应与间接外部效应","生产外部效应与交换外部效应"],"answer":"B","explanation":"原文第 28 点指出，外部效应有消费外部效应和生产外部效应两种情形。"},{"id":31,"category":"信息资源与信息化","stem":"下列哪项属于材料所述信息资源的经济功能？","options":["消除经济活动中的所有不确定性","使信息资源的总效用永不衰减","协调各生产要素，保证经济活动正常进行","确保所有市场参与者获得完全信息"],"answer":"C","explanation":"原文第 29 点所举的经济功能包括协调各生产要素、保证经济活动正常进行；其余选项都绝对化或超出了材料所述功能。"},{"id":32,"category":"信息资源与信息化","stem":"材料所述信息资源配置的内容包括（ ）。","options":["时间配置、空间配置和数量配置","时间配置、空间配置和人员配置","存量配置、增量配置和价格配置","生产配置、交换配置和消费配置"],"answer":"A","explanation":"原文第 30 点列出时间配置、空间配置和数量配置，其中数量配置包括存量配置和增量配置。"},{"id":33,"category":"信息资源与信息化","stem":"按照材料，信息化是指（ ）。","options":["用信息技术替代全部传统产业并消除一切交易成本的过程","培育、发展以智能化工具为代表的新生产力并使之造福于社会的历史过程","只在个别企业内部形成信息资源并提高其价值的过程","将信息商品由公共物品完全转变为私人产品的过程"],"answer":"B","explanation":"原文第 31 点把信息化界定为培育、发展以智能化工具为代表的新的生产力并使之造福于社会的历史过程。"},{"id":34,"category":"信息资源与信息化","stem":"针对信息产业发展的资金投资问题，材料提出的措施是（ ）。","options":["限制社会投资，仅依靠企业自有资金","完全由政府无偿拨款，不建立风险投资机制","将所有信息产品免费提供，以扩大投资规模","大力吸引投资，并建立有效的风险投资机制"],"answer":"D","explanation":"原文第 32 点强调大力吸引投资，并建立有效的风险投资机制，以解决信息产业发展的资金投资问题。"},{"id":35,"category":"信息资源与信息化","stem":"在提高信息产业运行效率的措施中，材料对信息人才队伍建设提出的要求是（ ）。","options":["刺激信息需求，扩大信息产品市场","促进信息技术创新，推进信息产业快速发展","增强全民信息素质，加大信息产业对劳动力的吸纳力度，扩大信息人才队伍，加强信息人才培养","制定合理有效的政策，并吸引投资和建立风险投资机制"],"answer":"C","explanation":"原文第 32 点提出，要增强全民信息素质，加大信息产业对劳动力的吸纳力度，扩大信息人才队伍，加强信息人才培养；其余选项是该点所述的其他措施，并非人才队伍建设方面的要求。"},{"id":36,"category":"信息资源与信息化","stem":"按照材料，企业信息化是指（ ）。","options":["企业购买更多计算机设备并用其替代人工决策的状态","信息逐步成长为经济重要投入要素或依赖资源，信息要素的价值不断得到发挥和利用，信息价值在企业生产经营效益中的比重不断扩大的过程或状态","企业将所有私有信息都转变为公共信息的过程","企业仅增加信息数量而不改变信息价值在生产经营效益中的比重的过程"],"answer":"B","explanation":"原文第 33 点从信息经济学的角度把企业信息化界定为信息成为重要投入要素或依赖资源、信息要素价值不断发挥和利用、信息价值在企业生产经营效益中的比重不断扩大的过程或状态。"}];
-      const TOTAL = QUESTIONS.length;
-      const LETTERS = ["A", "B", "C", "D"];
+    const LETTERS = ["A", "B", "C", "D"];
 
-      const byId = (id) => document.getElementById(id);
-      const els = {
-        scoreCard: byId("scoreCard"),
-        scoreValue: byId("scoreValue"),
-        restartTopBtn: byId("restartTopBtn"),
-        progressLabel: byId("progressLabel"),
-        progressPercent: byId("progressPercent"),
-        progressBar: byId("progressBar"),
-        progressFill: byId("progressFill"),
-        quizView: byId("quizView"),
-        categoryTag: byId("categoryTag"),
-        counter: byId("counter"),
-        questionHeading: byId("questionHeading"),
-        options: byId("options"),
-        feedback: byId("feedback"),
-        feedbackIcon: byId("feedbackIcon"),
-        feedbackTitle: byId("feedbackTitle"),
-        feedbackAnswer: byId("feedbackAnswer"),
-        explanationText: byId("explanationText"),
-        hintText: byId("hintText"),
-        nextBtn: byId("nextBtn"),
-        nextLabel: byId("nextLabel"),
-        resultView: byId("resultView"),
-        resultScore: byId("resultScore"),
-        resultTitle: byId("resultTitle"),
-        resultMessage: byId("resultMessage"),
-        resultCorrect: byId("resultCorrect"),
-        resultIncorrect: byId("resultIncorrect"),
-        resultAccuracy: byId("resultAccuracy"),
-        reviewBlock: byId("reviewBlock"),
-        againBtn: byId("againBtn")
-      };
-
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-      let deck = [];
-      let current = 0;
-      let score = 0;
-      let answers = [];
-      let answered = false;
-
-      const node = (tag, className, text) => {
-        const element = document.createElement(tag);
-        if (className) element.className = className;
-        if (text !== undefined) element.textContent = text;
-        return element;
-      };
-
-      const shuffle = (items) => {
-        for (let i = items.length - 1; i > 0; i -= 1) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [items[i], items[j]] = [items[j], items[i]];
+    // Fisher-Yates 洗牌算法（使用加密级随机数优先，确保每次打开严格乱序）
+    function shuffleArray(source) {
+      const arr = source.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        let rand;
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          rand = buf[0] / (0xffffffff + 1);
+        } else {
+          rand = Math.random();
         }
-        return items;
-      };
+        const j = Math.floor(rand * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
 
-      const makeDeck = () => shuffle(QUESTIONS.slice()).map((source) => {
-        const correctIndex = LETTERS.indexOf(source.answer);
-        const options = shuffle(source.options.map((text, index) => ({
-          text,
-          isCorrect: index === correctIndex
-        })));
+    // 应用状态
+    const state = {
+      items: [],          // 当前轮次乱序后的题目数组
+      viewMode: "list",   // "list" | "single"
+      currentIndex: 0,    // 单题模式下的当前题号索引
+      isWrongOnly: false  // 是否处于错题重练轮次
+    };
+
+    // 构建一轮乱序题目（同时打乱题目顺序与每题内部的4个选项顺序）
+    function buildQuizRound(sourceBank, isWrongOnly = false) {
+      const shuffledQuestions = shuffleArray(sourceBank);
+      state.items = shuffledQuestions.map((raw, idx) => {
+        const optionPool = [
+          { text: raw.correct, isCorrect: true },
+          ...raw.distractors.map((d) => ({ text: d, isCorrect: false }))
+        ];
+        const shuffledOptions = shuffleArray(optionPool);
         return {
-          id: source.id,
-          category: source.category,
-          stem: source.stem,
-          explanation: source.explanation,
-          options
+          index: idx,
+          kp: raw.kp,
+          question: raw.question,
+          options: shuffledOptions,
+          explanation: raw.explanation,
+          rawRef: raw,
+          selectedOpt: null // 用户点击的选项索引 (0..3)
         };
       });
+      state.currentIndex = 0;
+      state.isWrongOnly = isWrongOnly;
 
-      const updateScore = () => {
-        els.scoreValue.textContent = String(score);
-        els.scoreCard.setAttribute("aria-label", `当前答对 ${score} 题，共 ${TOTAL} 题`);
-      };
+      const badgeEl = document.getElementById("roundBadge");
+      badgeEl.textContent = isWrongOnly
+        ? `错题重练 · 随机顺序（共 ${state.items.length} 题）`
+        : `全部题库 · 随机顺序（共 ${state.items.length} 题）`;
 
-      const updateProgress = () => {
-        const count = answers.length;
-        const percent = Math.round((count / TOTAL) * 100);
-        els.progressLabel.textContent = `已作答 ${count} / ${TOTAL}`;
-        els.progressPercent.textContent = `${percent}%`;
-        els.progressFill.style.width = `${percent}%`;
-        els.progressBar.setAttribute("aria-valuenow", String(count));
-        els.progressBar.setAttribute("aria-valuetext", `已作答 ${count} 题，共 ${TOTAL} 题`);
-      };
+      const now = new Date();
+      const timeStr = now.toTimeString().slice(0, 8);
+      document.getElementById("shuffleTimestamp").textContent = `已于 ${timeStr} 随机打乱题序与选项`;
 
-      const scrollToCard = (element) => {
-        element.scrollIntoView({
-          behavior: reduceMotion.matches ? "auto" : "smooth",
-          block: "start"
-        });
-      };
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      const renderQuestion = (focusHeading) => {
-        answered = false;
-        const question = deck[current];
+    // HTML 转义
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-        els.categoryTag.textContent = question.category;
-        els.counter.textContent = `第 ${current + 1} / ${TOTAL} 题`;
-        els.questionHeading.textContent = question.stem;
-        els.options.replaceChildren();
+    // 渲染单张题目卡片 HTML
+    function createQuestionCardHTML(item) {
+      const total = state.items.length;
+      const isAnswered = item.selectedOpt !== null;
+      const correctIdx = item.options.findIndex((o) => o.isCorrect);
+      const isUserCorrect = isAnswered && item.selectedOpt === correctIdx;
 
-        question.options.forEach((option, index) => {
-          const button = node("button", "option");
-          button.type = "button";
+      let cardStateClass = "";
+      let statusBadgeHTML = "";
+      if (isAnswered) {
+        cardStateClass = isUserCorrect ? "answered-correct" : "answered-wrong";
+        statusBadgeHTML = isUserCorrect
+          ? `<span class="q-status correct">✓ 回答正确</span>`
+          : `<span class="q-status wrong">✗ 回答错误</span>`;
+      }
 
-          const key = node("span", "option-key", LETTERS[index]);
-          key.setAttribute("aria-hidden", "true");
-
-          const text = node("span", "option-text", option.text);
-          const mark = node("span", "option-mark", "");
-          mark.setAttribute("aria-hidden", "true");
-
-          button.append(key, text, mark);
-          button.addEventListener("click", () => chooseOption(index));
-          els.options.append(button);
-        });
-
-        els.feedback.hidden = true;
-        els.feedback.classList.remove("correct", "incorrect");
-        els.nextBtn.hidden = true;
-        els.nextLabel.textContent = current === TOTAL - 1 ? "查看成绩" : "下一题";
-        els.hintText.textContent = "请选择一个选项，选定后立即显示结果。";
-        updateProgress();
-
-        if (focusHeading) {
-          els.questionHeading.focus({ preventScroll: true });
-          scrollToCard(els.quizView);
-        }
-      };
-
-      const chooseOption = (index) => {
-        if (answered) return;
-        answered = true;
-
-        const question = deck[current];
-        const selected = question.options[index];
-        const correctIndex = question.options.findIndex((option) => option.isCorrect);
-        const isCorrect = selected.isCorrect;
-
-        if (isCorrect) score += 1;
-        answers.push({
-          question,
-          selectedIndex: index,
-          correct: isCorrect
-        });
-        updateScore();
-        updateProgress();
-
-        Array.from(els.options.children).forEach((button, optionIndex) => {
-          const option = question.options[optionIndex];
-          const mark = button.querySelector(".option-mark");
-          button.disabled = true;
-
-          if (option.isCorrect) {
-            button.classList.add("correct");
-            mark.textContent = "✓";
+      const optionsHTML = item.options
+        .map((opt, optIdx) => {
+          let btnClass = "option-btn";
+          let markHTML = "";
+          if (isAnswered) {
+            if (opt.isCorrect) {
+              btnClass += " is-correct";
+              markHTML = `<span class="opt-mark">✓</span>`;
+            } else if (optIdx === item.selectedOpt) {
+              btnClass += " is-wrong";
+              markHTML = `<span class="opt-mark">✗</span>`;
+            } else {
+              btnClass += " is-muted";
+            }
           }
-          if (optionIndex === index) {
-            button.classList.add(isCorrect ? "correct" : "wrong");
-            mark.textContent = isCorrect ? "✓" : "✕";
+          return `
+            <button
+              type="button"
+              class="${btnClass}"
+              data-q-index="${item.index}"
+              data-opt-index="${optIdx}"
+              ${isAnswered ? "disabled" : ""}
+            >
+              <span class="opt-letter">${LETTERS[optIdx]}</span>
+              <span class="opt-text">${escapeHTML(opt.text)}</span>
+              ${markHTML}
+            </button>
+          `;
+        })
+        .join("");
+
+      let explanationHTML = "";
+      if (isAnswered) {
+        const expClass = isUserCorrect ? "correct-exp" : "wrong-exp";
+        const verdictText = isUserCorrect
+          ? `回答正确（正确答案：${LETTERS[correctIdx]}）`
+          : `回答错误（你的选择：${LETTERS[item.selectedOpt]}，正确答案：${LETTERS[correctIdx]}）`;
+        explanationHTML = `
+          <div class="explanation-box ${expClass}">
+            <div class="exp-header">
+              <span>${verdictText}</span>
+              <span style="font-weight:500; font-size:12px; color:var(--text-muted);">对应原知识点 #${item.kp}</span>
+            </div>
+            <div>${escapeHTML(item.explanation)}</div>
+          </div>
+        `;
+      }
+
+      let singleNavHTML = "";
+      if (state.viewMode === "single") {
+        const prevDisabled = item.index === 0 ? "disabled" : "";
+        const nextDisabled = item.index === total - 1 ? "disabled" : "";
+        singleNavHTML = `
+          <div class="single-nav">
+            <button type="button" class="btn" data-nav="prev" ${prevDisabled}>← 上一题</button>
+            <span class="kbd-hint">快捷键：A/B/C/D 或 1-4 作答，←/→ 切题</span>
+            <button type="button" class="btn btn-primary" data-nav="next" ${nextDisabled}>下一题 →</button>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card ${cardStateClass}" id="q-card-${item.index}">
+          <div class="q-meta">
+            <span class="q-index">第 ${item.index + 1} / ${total} 题</span>
+            ${statusBadgeHTML}
+          </div>
+          <h2 class="q-title">${escapeHTML(item.question)}</h2>
+          <div class="options-list">
+            ${optionsHTML}
+          </div>
+          ${explanationHTML}
+          ${singleNavHTML}
+        </article>
+      `;
+    }
+
+    // 渲染主区域
+    function renderQuizArea() {
+      const container = document.getElementById("quizContainer");
+      if (state.viewMode === "single") {
+        const currentItem = state.items[state.currentIndex];
+        container.innerHTML = currentItem ? createQuestionCardHTML(currentItem) : "";
+      } else {
+        container.innerHTML = state.items.map((item) => createQuestionCardHTML(item)).join("");
+      }
+    }
+
+    // 更新统计、进度条、题号网格与完成卡片
+    function renderStatsAndGrid() {
+      const total = state.items.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      state.items.forEach((item) => {
+        if (item.selectedOpt !== null) {
+          answered++;
+          if (item.options[item.selectedOpt].isCorrect) {
+            correct++;
+          } else {
+            wrong++;
           }
-        });
-
-        els.feedback.classList.remove("correct", "incorrect");
-        els.feedback.classList.add(isCorrect ? "correct" : "incorrect");
-        els.feedbackIcon.textContent = isCorrect ? "✓" : "!";
-        els.feedbackTitle.textContent = isCorrect ? "回答正确" : "回答错误";
-        els.feedbackAnswer.textContent = isCorrect
-          ? `正确答案：${LETTERS[correctIndex]}`
-          : `正确答案：${LETTERS[correctIndex]} · ${question.options[correctIndex].text}`;
-        els.explanationText.textContent = question.explanation;
-        els.feedback.hidden = false;
-
-        els.nextLabel.textContent = current === TOTAL - 1 ? "查看成绩" : "下一题";
-        els.nextBtn.hidden = false;
-        els.hintText.textContent = current === TOTAL - 1 ? "本题已记录，可以查看本次成绩了。" : "本题已记录，继续下一题。";
-
-        window.requestAnimationFrame(() => els.nextBtn.focus({ preventScroll: true }));
-      };
-
-      const resultCopy = (percent) => {
-        if (percent >= 90) {
-          return {
-            title: "掌握得很扎实",
-            message: "重点内容掌握得很好，考前再过一遍即可。可以点开下方错题，把细节补齐。"
-          };
         }
-        if (percent >= 75) {
-          return {
-            title: "基础扎实，再巩固一下",
-            message: "大部分考点已经掌握。建议重点回看错题，把容易混淆的概念再区分一次。"
-          };
+      });
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      const accuracyStr = answered > 0 ? `${Math.round((correct / answered) * 100)}%` : "--";
+
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressBarWrap").setAttribute("aria-valuenow", String(pct));
+      document.getElementById("statAnswered").textContent = `${answered}/${total}`;
+      document.getElementById("mobileProgressText").textContent = `${answered}/${total}`;
+      document.getElementById("statAccuracy").textContent = accuracyStr;
+      document.getElementById("statCorrect").textContent = String(correct);
+      document.getElementById("statWrong").textContent = String(wrong);
+
+      const retryBtn = document.getElementById("retryWrongBtn");
+      retryBtn.disabled = wrong === 0;
+      retryBtn.textContent = `仅练错题 (${wrong})`;
+
+      // 题号网格
+      const gridEl = document.getElementById("questionGrid");
+      gridEl.innerHTML = state.items
+        .map((item) => {
+          let cls = "q-dot";
+          if (state.viewMode === "single" && item.index === state.currentIndex) {
+            cls += " active";
+          }
+          if (item.selectedOpt !== null) {
+            cls += item.options[item.selectedOpt].isCorrect ? " correct" : " wrong";
+          }
+          return `<button type="button" class="${cls}" data-jump="${item.index}" aria-label="跳转至第 ${item.index + 1} 题">${item.index + 1}</button>`;
+        })
+        .join("");
+
+      // 全部答完时的顶部总结横幅
+      const banner = document.getElementById("summaryBanner");
+      if (answered === total && total > 0) {
+        const finalAcc = Math.round((correct / total) * 100);
+        document.getElementById("summaryTitle").textContent =
+          wrong === 0 ? "全部答对，满分通关！" : "本轮练习已完成！";
+        document.getElementById("summaryScore").textContent = `正确率 ${finalAcc}%`;
+        document.getElementById("summaryDesc").textContent = `本轮共 ${total} 道题，答对 ${correct} 道，答错 ${wrong} 道。你可以针对错题再次随机强化，或全部重新洗牌再练一轮。`;
+        const summaryRetryBtn = document.getElementById("summaryRetryWrongBtn");
+        summaryRetryBtn.style.display = wrong > 0 ? "inline-flex" : "none";
+        summaryRetryBtn.textContent = `错题重练 (${wrong} 题)`;
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function renderAll() {
+      renderQuizArea();
+      renderStatsAndGrid();
+    }
+
+    // 处理点击选项立即判分
+    function handleSelectOption(qIndex, optIndex) {
+      const item = state.items[qIndex];
+      if (!item || item.selectedOpt !== null) return;
+
+      item.selectedOpt = optIndex;
+
+      if (state.viewMode === "single") {
+        renderQuizArea();
+      } else {
+        const cardEl = document.getElementById(`q-card-${qIndex}`);
+        if (cardEl) {
+          cardEl.outerHTML = createQuestionCardHTML(item);
         }
-        if (percent >= 60) {
-          return {
-            title: "已经掌握大半",
-            message: "基础已经建立，接下来逐题看解析，把错题背后的考点重新串起来。"
-          };
-        }
-        return {
-          title: "再熟悉一遍重点",
-          message: "别着急，先点开错题对照解析，再重新练一次。每道题都会重新打乱顺序。"
-        };
-      };
+      }
 
-      const answerChoice = (label, value, className) => {
-        const box = node("div", `answer-choice ${className}`);
-        box.append(node("small", "", label), document.createTextNode(value));
-        return box;
-      };
+      renderStatsAndGrid();
 
-      const renderReview = () => {
-        els.reviewBlock.replaceChildren();
-        const wrongAnswers = answers.filter((item) => !item.correct);
+      // 若刚刚答完最后一题，平滑滚动到成绩卡片
+      const allDone = state.items.every((it) => it.selectedOpt !== null);
+      if (allDone) {
+        setTimeout(() => {
+          document.getElementById("summaryBanner").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 180);
+      }
+    }
 
-        const heading = node("div", "review-heading");
-        heading.append(
-          node("h3", "", "错题回顾"),
-          node("span", "review-count", wrongAnswers.length ? `共 ${wrongAnswers.length} 题` : "没有错题")
-        );
-        els.reviewBlock.append(heading);
+    // 错题重练
+    function startWrongRetry() {
+      const wrongRawList = state.items
+        .filter((it) => it.selectedOpt !== null && !it.options[it.selectedOpt].isCorrect)
+        .map((it) => it.rawRef);
+      if (wrongRawList.length === 0) return;
+      closeMobileSheet();
+      buildQuizRound(wrongRawList, true);
+    }
 
-        if (!wrongAnswers.length) {
-          const perfect = node("div", "perfect");
-          perfect.append(node("span", "perfect-mark", "✓"), node("span", "", "全部答对，本次没有错题。"));
-          els.reviewBlock.append(perfect);
+    // 切换列表模式 / 单题模式
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === "list" ? "single" : "list";
+      const btn = document.getElementById("viewModeBtn");
+      btn.textContent = state.viewMode === "list" ? "单题模式" : "列表模式";
+
+      // 切到单题模式时，自动定位到第一道未答题目
+      if (state.viewMode === "single") {
+        const firstUnanswered = state.items.findIndex((it) => it.selectedOpt === null);
+        state.currentIndex = firstUnanswered >= 0 ? firstUnanswered : 0;
+      }
+      renderAll();
+    }
+
+    // 移动端答题卡抽屉开关
+    function openMobileSheet() {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sheetBackdrop").classList.add("open");
+    }
+
+    function closeMobileSheet() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sheetBackdrop").classList.remove("open");
+    }
+
+    // 深浅色主题
+    function initTheme() {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const initial = prefersDark ? "dark" : "light";
+      applyTheme(initial);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeBtn").textContent = theme === "dark" ? "浅色" : "深色";
+    }
+
+    // 事件绑定
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      buildQuizRound(QUESTION_BANK, false);
+
+      // 题目选项点击与单题翻页（事件委托）
+      document.getElementById("quizContainer").addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".option-btn");
+        if (optBtn && !optBtn.disabled) {
+          const qIdx = Number(optBtn.dataset.qIndex);
+          const oIdx = Number(optBtn.dataset.optIndex);
+          handleSelectOption(qIdx, oIdx);
           return;
         }
 
-        const list = node("div", "review-list");
-        wrongAnswers.forEach((item, position) => {
-          const question = item.question;
-          const correctIndex = question.options.findIndex((option) => option.isCorrect);
-
-          const details = document.createElement("details");
-          details.className = "review-item";
-
-          const summary = document.createElement("summary");
-          const number = node("span", "review-no", String(position + 1));
-          const stem = node("span", "review-stem", question.stem);
-          const badge = node("span", "review-badge", `错选 ${LETTERS[item.selectedIndex]}`);
-          const toggle = node("span", "review-toggle", "+");
-          toggle.setAttribute("aria-hidden", "true");
-          summary.append(number, stem, badge, toggle);
-
-          const body = node("div", "review-body");
-          const compare = node("div", "answer-compare");
-          compare.append(
-            answerChoice(
-              "你的选择",
-              `${LETTERS[item.selectedIndex]}. ${question.options[item.selectedIndex].text}`,
-              "yours"
-            ),
-            answerChoice(
-              "正确答案",
-              `${LETTERS[correctIndex]}. ${question.options[correctIndex].text}`,
-              "answer"
-            )
-          );
-
-          const explanation = node("p", "review-explanation");
-          explanation.append(
-            node("strong", "", "解析："),
-            document.createTextNode(question.explanation)
-          );
-
-          body.append(compare, explanation);
-          details.append(summary, body);
-          list.append(details);
-        });
-        els.reviewBlock.append(list);
-      };
-
-      const showResult = () => {
-        const percent = Math.round((score / TOTAL) * 100);
-        const copy = resultCopy(percent);
-
-        els.quizView.hidden = true;
-        els.resultView.hidden = false;
-        els.resultScore.textContent = String(score);
-        els.resultCorrect.textContent = String(score);
-        els.resultIncorrect.textContent = String(TOTAL - score);
-        els.resultAccuracy.textContent = `${percent}%`;
-        els.resultTitle.textContent = copy.title;
-        els.resultMessage.textContent = copy.message;
-        renderReview();
-
-        els.resultTitle.focus({ preventScroll: true });
-        scrollToCard(els.resultView);
-      };
-
-      const startQuiz = () => {
-        deck = makeDeck();
-        current = 0;
-        score = 0;
-        answers = [];
-        answered = false;
-
-        els.resultView.hidden = true;
-        els.quizView.hidden = false;
-        updateScore();
-        updateProgress();
-        renderQuestion(false);
-        window.scrollTo({ top: 0, behavior: "auto" });
-      };
-
-      els.nextBtn.addEventListener("click", () => {
-        if (!answered) return;
-        if (current === TOTAL - 1) {
-          showResult();
-          return;
+        const navBtn = e.target.closest("[data-nav]");
+        if (navBtn && !navBtn.disabled) {
+          const dir = navBtn.dataset.nav;
+          if (dir === "prev" && state.currentIndex > 0) {
+            state.currentIndex--;
+            renderAll();
+          } else if (dir === "next" && state.currentIndex < state.items.length - 1) {
+            state.currentIndex++;
+            renderAll();
+          }
         }
-        current += 1;
-        renderQuestion(true);
       });
 
-      els.againBtn.addEventListener("click", startQuiz);
+      // 答题卡题号跳转
+      document.getElementById("questionGrid").addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-jump]");
+        if (!dot) return;
+        const targetIdx = Number(dot.dataset.jump);
+        closeMobileSheet();
 
-      els.restartTopBtn.addEventListener("click", () => {
-        if (answers.length > 0 && !window.confirm("重新开始会清空当前成绩，确定吗？")) return;
-        startQuiz();
+        if (state.viewMode === "single") {
+          state.currentIndex = targetIdx;
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          const card = document.getElementById(`q-card-${targetIdx}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
       });
 
-      startQuiz();
-    })();
+      // 顶部与侧栏按钮
+      document.getElementById("viewModeBtn").addEventListener("click", toggleViewMode);
+      document.getElementById("reshuffleTopBtn").addEventListener("click", () => buildQuizRound(QUESTION_BANK, false));
+      document.getElementById("reshuffleSideBtn").addEventListener("click", () => {
+        closeMobileSheet();
+        buildQuizRound(QUESTION_BANK, false);
+      });
+      document.getElementById("summaryRestartBtn").addEventListener("click", () => buildQuizRound(QUESTION_BANK, false));
+      document.getElementById("retryWrongBtn").addEventListener("click", startWrongRetry);
+      document.getElementById("summaryRetryWrongBtn").addEventListener("click", startWrongRetry);
+
+      document.getElementById("openSheetBtn").addEventListener("click", openMobileSheet);
+      document.getElementById("closeSheetBtn").addEventListener("click", closeMobileSheet);
+      document.getElementById("sheetBackdrop").addEventListener("click", closeMobileSheet);
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      // 单题模式键盘快捷键支持
+      document.addEventListener("keydown", (e) => {
+        if (state.viewMode !== "single") return;
+        if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+
+        const key = e.key.toUpperCase();
+        const keyMap = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        if (key in keyMap) {
+          handleSelectOption(state.currentIndex, keyMap[key]);
+        } else if (e.key === "ArrowLeft" && state.currentIndex > 0) {
+          state.currentIndex--;
+          renderAll();
+        } else if (e.key === "ArrowRight" && state.currentIndex < state.items.length - 1) {
+          state.currentIndex++;
+          renderAll();
+        }
+      });
+    });
   </script>
 </body>
 </html>
